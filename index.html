@@ -134,6 +134,46 @@ footer{text-align:center;color:#71859d;font-size:10px;padding:0 15px 18px;letter
   .layout{height:auto;overflow:visible}
 }
 
+
+/* Final responsive layout: channels | player | portrait ads */
+@media (min-width:1101px){
+  html,body{height:100%;min-height:0;overflow:hidden}
+  .layout{height:calc(100dvh - clamp(62px,8vh,78px));grid-template-columns:250px minmax(0,1fr) minmax(230px,25vw);gap:12px;padding:10px 14px 12px;overflow:hidden}
+  .sidebar{grid-column:1;grid-row:1;height:100%;max-height:100%;position:relative;top:auto}
+  .content{display:contents}
+  .player-panel{grid-column:2;grid-row:1;min-width:0;min-height:0;display:flex;flex-direction:column}
+  .video-wrap{flex:1 1 auto;min-height:0;aspect-ratio:auto}
+  .banner-panel{grid-column:3;grid-row:1;height:100%;min-height:0;padding:10px;display:flex;flex-direction:column}
+  .banner-heading{flex:0 0 auto}
+  .slides{flex:1 1 auto;min-height:0;height:auto;aspect-ratio:auto}
+  .slide-track{flex-direction:column}
+  .slide{height:100%;aspect-ratio:auto;flex:0 0 100%}
+}
+@media (min-width:761px) and (max-width:1100px){
+  html,body{height:auto;min-height:100%;overflow:auto}
+  .layout{display:grid;grid-template-columns:230px minmax(0,1fr);grid-template-rows:minmax(420px,auto) auto;gap:12px;padding:12px}
+  .sidebar{grid-column:1;grid-row:1 / span 2;position:relative;top:auto;height:100%;max-height:none}
+  .content{display:contents}
+  .player-panel{grid-column:2;grid-row:1}
+  .banner-panel{grid-column:2;grid-row:2;min-height:280px}
+  .slides{height:220px;min-height:0;aspect-ratio:auto}
+  .slide-track{flex-direction:column}
+  .slide{height:220px;aspect-ratio:auto}
+}
+@media(max-width:760px){
+  html,body{height:auto;min-height:100%;overflow:auto}
+  .layout{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"player" "channels" "banner";padding:8px;gap:9px;height:auto;overflow:visible}
+  .content{display:contents}
+  .player-panel{grid-area:player;grid-column:1;grid-row:1;width:100%;min-width:0}
+  .sidebar{grid-area:channels;grid-column:1;grid-row:2;height:auto;max-height:none;position:static;overflow:hidden}
+  .banner-panel{grid-area:banner;grid-column:1;grid-row:3;width:100%;min-width:0;margin-top:12px}
+  .slides{height:auto;min-height:0;aspect-ratio:2/3;max-height:560px}
+  .slide-track{flex-direction:row}
+  .slide{height:100%;aspect-ratio:2/3;flex:0 0 100%}
+  .slide img{object-fit:contain}
+  .ad-remote button{height:38px;min-width:48px}
+}
+
 </style>
 </head>
 <body>
