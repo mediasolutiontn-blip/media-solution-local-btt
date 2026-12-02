@@ -39,12 +39,6 @@ header{height:88px;display:flex;align-items:center;gap:18px;padding:10px 24px;bo
 #channelTitle{color:var(--gold);font-size:12px;font-weight:700}
 .video-wrap{position:relative;width:100%;aspect-ratio:16/9;background:#02060c;display:grid;place-items:center}
 video{width:100%;height:100%;object-fit:contain;background:#02060c}
-#youtubeFrame{display:none;position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
-.youtube-tools{display:flex;gap:8px;align-items:center;padding:8px 10px;background:#0d1c2e;border-top:1px solid #29415d}
-.youtube-tools input{flex:1;min-width:0;height:36px;padding:0 10px;border:1px solid #49627e;border-radius:7px;background:#071629;color:#fff;font-size:12px}
-.youtube-tools input:focus{outline:2px solid #e7bd62;outline-offset:1px}
-.youtube-tools button{height:36px;padding:0 14px;border:1px solid #e7bd62;border-radius:7px;background:linear-gradient(135deg,#f0d17b,#c99a3c);color:#101b2b;font-size:11px;font-weight:900;cursor:pointer;white-space:nowrap}
-@media(max-width:760px){.youtube-tools{padding:7px;gap:6px}.youtube-tools input{font-size:11px}.youtube-tools button{padding:0 10px;font-size:10px}}
 .standby{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:radial-gradient(ellipse at center,#18304c 0,#081321 58%,#02060b 100%);text-align:center;pointer-events:none}
 .standby img{width:min(28%,190px);max-height:115px;object-fit:contain;opacity:.95}
 .standby b{font-size:clamp(18px,3vw,30px);letter-spacing:2px;color:#f0c96d;text-shadow:0 2px 12px #000}
@@ -397,17 +391,12 @@ footer{text-align:center;color:#71859d;font-size:10px;padding:0 15px 18px;letter
       <div class="panel-top"><strong>LIVE PREVIEW</strong><span id="channelTitle">MS TV</span></div>
       <div class="video-wrap">
         <video id="video" controls autoplay playsinline></video>
-        <iframe id="youtubeFrame" title="YouTube video player" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
         <div class="video-watermark" aria-hidden="true"><img src="assets/watermark-logo.webp" alt=""></div>
         <div class="standby" id="standby">
           <img src="assets/media-solution-logo.webp" alt="Media Solution">
           <b>MEDIA SOLUTION</b>
           <span>LOCAL BTT • LIVE BROADCAST</span>
         </div>
-      </div>
-      <div class="youtube-tools">
-        <input id="youtubeUrl" type="url" value="https://youtu.be/GSel-HLI0yI" placeholder="Paste any YouTube video / live link" aria-label="YouTube video or live link">
-        <button type="button" id="youtubePlay">PLAY YOUTUBE</button>
       </div>
       <div class="player-status"><span id="status">Select a channel to start playback</span><span>HLS / YOUTUBE PLAYER</span></div>
     </section>
@@ -573,9 +562,6 @@ footer{text-align:center;color:#71859d;font-size:10px;padding:0 15px 18px;letter
 <script src="https://cdn.jsdelivr.net/npm/dashjs@latest/dist/dash.all.min.js"></script>
 <script>
 const video=document.getElementById('video');
-const youtubeFrame=document.getElementById('youtubeFrame');
-const youtubeUrlInput=document.getElementById('youtubeUrl');
-const youtubePlayButton=document.getElementById('youtubePlay');
 const standby=document.getElementById('standby');
 const statusText=document.getElementById('status');
 const title=document.getElementById('channelTitle');
@@ -609,48 +595,6 @@ function scheduleReconnect(reason){
     startChannelPlayback(currentChannelButton,true);
   },delay);
 }
-function stopYoutubePlayback(){
-  youtubeFrame.src='about:blank';
-  youtubeFrame.style.display='none';
-}
-function youtubeEmbedUrl(raw){
-  try{
-    const parsed=new URL(raw.trim());
-    let id='';
-    if(parsed.hostname==='youtu.be') id=parsed.pathname.split('/').filter(Boolean)[0]||'';
-    else if(/(^|\\.)youtube\\.com$/i.test(parsed.hostname)){
-      if(parsed.pathname==='/watch') id=parsed.searchParams.get('v')||'';
-      else{
-        const parts=parsed.pathname.split('/').filter(Boolean);
-        if(['embed','live','shorts','v'].includes(parts[0])) id=parts[1]||'';
-      }
-    }
-    if(!/^[A-Za-z0-9_-]{11}$/.test(id)) return null;
-    return 'https://www.youtube.com/embed/'+id+'?autoplay=1&rel=0';
-  }catch(e){return null;}
-}
-function playYoutubeFromInput(){
-  const embedUrl=youtubeEmbedUrl(youtubeUrlInput.value);
-  if(!embedUrl){
-    statusText.textContent='Valid YouTube video / live link paste pannunga.';
-    return;
-  }
-  playbackGeneration++;
-  clearReconnectTimer();
-  reconnectAttempts=0;
-  currentChannelButton=null;
-  if(hls){hls.destroy();hls=null;}
-  if(dashPlayer){dashPlayer.reset();dashPlayer=null;}
-  video.pause();video.removeAttribute('src');video.load();video.style.display='none';
-  standby.style.display='none';
-  youtubeFrame.src=embedUrl;
-  youtubeFrame.style.display='block';
-  document.querySelectorAll('.channel').forEach(b=>b.classList.remove('active'));
-  title.textContent='YOUTUBE VIDEO';
-  statusText.textContent='Loading YouTube video... If embedding is allowed, playback will start here.';
-}
-youtubePlayButton.addEventListener('click',playYoutubeFromInput);
-youtubeUrlInput.addEventListener('keydown',event=>{if(event.key==='Enter')playYoutubeFromInput();});
 function playChannel(button){
   playbackGeneration++;
   clearReconnectTimer();
@@ -661,21 +605,17 @@ function playChannel(button){
   document.querySelectorAll('.channel').forEach(b=>b.classList.toggle('active',b===button));
   title.textContent=button.dataset.name;
   if(button.dataset.type==='youtube'){
-    youtubeUrlInput.value=button.dataset.url;
-    playYoutubeFromInput();
-    title.textContent=button.dataset.name;
+    currentChannelButton=null;
+    statusText.textContent='Opening '+button.dataset.name+' YouTube Live in a new tab. Direct live video URL can be added later for in-player playback.';
+    window.open(button.dataset.url,'_blank','noopener');
     return;
   }
-  stopYoutubePlayback();
-  video.style.display='block';
   startChannelPlayback(button,false);
 }
 function startChannelPlayback(button,isReconnect){
   const generation=playbackGeneration;
   const url=button.dataset.url;
   statusText.textContent=(isReconnect?'Reconnecting to ':'Connecting to ')+button.dataset.name+'...';
-  stopYoutubePlayback();
-  video.style.display='block';
   standby.style.display='none';
   if(hls){hls.destroy();hls=null;}
   if(dashPlayer){dashPlayer.reset();dashPlayer=null;}
