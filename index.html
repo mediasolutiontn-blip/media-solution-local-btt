@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071629">
+<title>MEDIA SOLUTION LOCAL BTT</title>
+<style>
+:root{--navy:#071629;--panel:#10243d;--panel2:#162f4d;--gold:#e7bd62;--white:#f7f9fc;--muted:#a9b8ca;--red:#d92d3a}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at 75% 0%,#17365a 0,#081a30 42%,#050d19 100%);color:var(--white);font-family:Arial,Helvetica,sans-serif;min-height:100vh}
+header{height:88px;display:flex;align-items:center;gap:18px;padding:10px 24px;border-bottom:1px solid #29415d;background:rgba(4,14,27,.9);box-shadow:0 8px 28px #0005}
+.brand-logo{height:66px;width:90px;object-fit:contain;background:#052a31;border-radius:7px}
+.brand-copy{min-width:0}
+.brand-copy h1{font-size:clamp(18px,2.3vw,27px);letter-spacing:1.3px;margin:0;font-weight:800}
+.brand-copy p{margin:5px 0 0;color:var(--gold);font-size:11px;letter-spacing:2px}
+.live-mark{margin-left:auto;display:flex;align-items:center;gap:8px;font-size:12px;font-weight:800;letter-spacing:1px;color:#fff}
+.live-dot{height:9px;width:9px;border-radius:50%;background:#f04452;box-shadow:0 0 12px #f04452}
+.layout{display:grid;grid-template-columns:250px minmax(0,1fr);gap:20px;padding:20px;max-width:1600px;margin:auto;align-items:stretch}
+.sidebar{background:linear-gradient(180deg,#10243d,#0a192c);border:1px solid #29415d;border-radius:13px;padding:15px;min-height:680px;overflow-y:auto}
+.sidebar h2{font-size:14px;letter-spacing:1.6px;color:var(--gold);margin:3px 0 14px}
+.channel-list{display:flex;flex-direction:column;gap:11px}
+.channel{width:100%;border:1px solid #2b4665;background:#132b47;border-radius:10px;padding:10px;display:flex;align-items:center;gap:12px;color:white;text-align:left;cursor:pointer;transition:.2s}
+.channel:hover{background:#1b3b60;border-color:#d9b35c;transform:translateY(-1px)}
+.channel.active{background:linear-gradient(110deg,#273f5b,#172e49);border:1px solid var(--gold);box-shadow:inset 3px 0 var(--gold),0 5px 16px #0004}
+.channel img{width:74px;height:55px;object-fit:contain;background:#fff;border-radius:6px;padding:3px;flex-shrink:0}
+.channel:first-child img{background:#052a31}
+.channel .name{font-size:13px;font-weight:800;line-height:1.25}
+.channel .sub{font-size:10px;color:var(--muted);margin-top:5px}
+.content{min-width:0;display:flex;flex-direction:column;gap:16px}
+.player-panel{background:#0a1422;border:1px solid #29415d;border-radius:13px;overflow:hidden;box-shadow:0 14px 35px #0005}
+.panel-top{height:43px;padding:0 15px;display:flex;align-items:center;justify-content:space-between;background:linear-gradient(90deg,#172f4d,#10233a);border-bottom:1px solid #29415d}
+.panel-top strong{font-size:12px;letter-spacing:1.2px}
+#channelTitle{color:var(--gold);font-size:12px;font-weight:700}
+.video-wrap{position:relative;width:100%;aspect-ratio:16/9;background:#02060c;display:grid;place-items:center}
+video{width:100%;height:100%;object-fit:contain;background:#02060c}
+.standby{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:radial-gradient(ellipse at center,#18304c 0,#081321 58%,#02060b 100%);text-align:center;pointer-events:none}
+.standby img{width:min(28%,190px);max-height:115px;object-fit:contain;opacity:.95}
+.standby b{font-size:clamp(18px,3vw,30px);letter-spacing:2px;color:#f0c96d;text-shadow:0 2px 12px #000}
+.standby span{font-size:11px;color:#b6c4d4;letter-spacing:3px}
+.player-status{padding:9px 14px;background:#0d1c2e;color:#aebdd0;font-size:11px;display:flex;justify-content:space-between;gap:10px}
+.banner-panel{border:1px solid #29415d;border-radius:13px;background:#10243d;padding:12px;overflow:hidden}
+.banner-heading{display:flex;justify-content:space-between;align-items:center;margin:0 2px 10px}
+.banner-heading strong{font-size:12px;letter-spacing:1.3px;color:var(--gold)}
+.banner-heading span{font-size:10px;color:var(--muted)}
+.slides{position:relative;overflow:hidden;border-radius:9px;min-height:132px}
+.slide{display:none;min-height:132px;padding:20px 24px;align-items:center;justify-content:space-between;gap:16px;background:linear-gradient(110deg,#123a5b,#1d5672 55%,#9a6329); }
+.slide.active{display:flex;animation:fade .6s ease}.slide{padding:0;min-height:0;aspect-ratio:4.8/1;background:#05080d}.slide img{display:block;width:100%;height:100%;object-fit:contain}.slides{min-height:0;aspect-ratio:4.8/1}.slide.active{display:block}
+.slide:nth-child(2){background:linear-gradient(110deg,#541e2c,#a52d3a 55%,#d28a39)}
+.slide:nth-child(3){background:linear-gradient(110deg,#182b54,#344b8d 55%,#16818b)}
+.slide h3{font-size:clamp(18px,3vw,30px);margin:0 0 7px;text-transform:uppercase}
+.slide p{margin:0;color:#f1f4f8;font-size:12px}
+.slide .ad-tag{border:1px solid #ffffff9c;border-radius:7px;padding:9px 13px;font-size:11px;font-weight:800;letter-spacing:1px;white-space:nowrap}
+.dots{display:flex;justify-content:center;gap:6px;margin-top:9px}
+.dot{width:7px;height:7px;border-radius:50%;background:#647991}
+.dot.active{background:var(--gold);width:20px;border-radius:8px}
+footer{text-align:center;color:#71859d;font-size:10px;padding:0 15px 18px;letter-spacing:.7px}
+@keyframes fade{from{opacity:.35}to{opacity:1}}
+@media(max-width:760px){
+ header{height:76px;padding:8px 13px}.brand-logo{width:66px;height:55px}.brand-copy p{font-size:9px;letter-spacing:1px}
+ .layout{grid-template-columns:1fr;padding:12px;gap:13px}
+ .sidebar{min-height:0;padding:12px}
+ .channel-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .channel{padding:7px;gap:7px}.channel img{width:55px;height:44px}.channel .name{font-size:11px}
+ .slide{min-height:0;padding:0}.slides,.slide{min-height:0}
+}
+
+/* Single stationary MEDIA SOLUTION watermark at lower-left inside the live video */
+.video-watermark{position:absolute;left:4.5%;bottom:25%;z-index:3;pointer-events:none;opacity:.20;mix-blend-mode:screen;width:88px;height:88px;display:flex;align-items:center;justify-content:center}
+.video-watermark img{display:block;width:100%;height:100%;object-fit:contain;filter:grayscale(1) brightness(1.8)}
+@media(max-width:760px){.video-watermark{width:64px;height:64px;left:4%;bottom:24%}}
+
+/* Smooth horizontal sliding advertisement carousel */
+.slides{position:relative;overflow:hidden;border-radius:9px;aspect-ratio:4.8/1;min-height:0}
+.slide-track{display:flex;width:100%;height:100%;transition:transform .85s cubic-bezier(.22,.75,.25,1);will-change:transform}
+.slide{display:block;flex:0 0 100%;width:100%;height:100%;min-height:0;padding:0;aspect-ratio:4.8/1;background:#05080d}
+.slide img{display:block;width:100%;height:100%;object-fit:contain}
+.dots{display:flex;justify-content:center;gap:6px;margin-top:9px}
+.dot{width:7px;height:7px;border-radius:50%;background:#647991;transition:all .3s}
+.dot.active{background:var(--gold);width:20px;border-radius:8px}
+@media(max-width:760px){.slides{min-height:0;aspect-ratio:4.8/1}.slide{min-height:0}}
+</style>
+</head>
+<body>
+<header>
+  <img class="brand-logo" src="assets/media-solution-logo.webp" alt="Media Solution logo">
+  <div class="brand-copy">
+    <h1>MEDIA SOLUTION LOCAL BTT</h1>
+    <p>BROADCAST TECHNOLOGY TELECAST</p>
+  </div>
+  <div class="live-mark"><i class="live-dot"></i> LIVE TV</div>
+</header>
+
+<main class="layout">
+  <aside class="sidebar">
+    <h2>LIVE CHANNELS</h2>
+    <div class="channel-list" id="channelList">
+      <button class="channel active" data-name="MS TV" data-url="https://hit-yet-currently-neil.trycloudflare.com/mystream/index.m3u8">
+        <img src="assets/media-solution-logo.webp" alt="MS TV logo">
+        <span><span class="name">MS TV</span><div class="sub">MEDIA SOLUTION</div></span>
+      </button>
+      <button class="channel" data-name="PALAAR TV" data-url="https://palaartv.live.onecloudlive.in/palaartv/palaartv/index.m3u8">
+        <img src="assets/palaar-tv.webp" alt="PALAAR TV logo">
+        <span><span class="name">PALAAR TV</span><div class="sub">LIVE CHANNEL</div></span>
+      </button>
+      <button class="channel" data-name="NILA TV" data-url="https://palaartv.live.onecloudlive.in/palaartv/nilatv/index.m3u8">
+        <img src="assets/nila-tv.webp" alt="NILA TV logo">
+        <span><span class="name">NILA TV</span><div class="sub">LIVE CHANNEL</div></span>
+      </button>
+      <button class="channel" data-name="CTN CHANNEL" data-url="http://217.216.79.247/ctn/channel/index.m3u8">
+        <img src="assets/ctn-channel.webp" alt="CTN Channel logo">
+        <span><span class="name">CTN CHANNEL</span><div class="sub">LIVE CHANNEL</div></span>
+      </button>
+      <button class="channel" data-name="TIRUPATTUR 360+" data-type="youtube" data-url="https://www.youtube.com/@tirupattur360plus/live">
+        <img src="assets/tirupattur-360plus.webp" alt="Tirupattur 360 Plus logo">
+        <span><span class="name">TIRUPATTUR 360+</span><div class="sub">YOUTUBE LIVE</div></span>
+      </button>
+      <button class="channel" data-name="RPT 360+" data-type="youtube" data-url="https://www.youtube.com/@rpt360plus/live">
+        <img src="assets/rpt-360plus.webp" alt="RPT 360 Plus logo">
+        <span><span class="name">RPT 360+</span><div class="sub">YOUTUBE LIVE</div></span>
+      </button>
+    </div>
+  </aside>
+
+  <section class="content">
+    <section class="player-panel">
+      <div class="panel-top"><strong>LIVE PREVIEW</strong><span id="channelTitle">MS TV</span></div>
+      <div class="video-wrap">
+        <video id="video" controls autoplay playsinline></video>
+        <div class="video-watermark" aria-hidden="true"><img src="assets/watermark-logo.webp" alt=""></div>
+        <div class="standby" id="standby">
+          <img src="assets/media-solution-logo.webp" alt="Media Solution">
+          <b>MEDIA SOLUTION</b>
+          <span>LOCAL BTT • LIVE BROADCAST</span>
+        </div>
+      </div>
+      <div class="player-status"><span id="status">Select a channel to start playback</span><span>HLS PLAYER</span></div>
+    </section>
+
+    <section class="banner-panel">
+      <div class="banner-heading"><strong>ADVERTISEMENT</strong><span>MEDIA SOLUTION</span></div>
+      <div class="slides" id="slides">
+        <div class="slide-track" id="slideTrack">
+          <div class="slide"><img src="assets/banner-01.webp" alt="MEDIA SOLUTION banner 1"></div>
+          <div class="slide"><img src="assets/banner-02.webp" alt="MEDIA SOLUTION banner 2"></div>
+          <div class="slide"><img src="assets/banner-03.webp" alt="MEDIA SOLUTION banner 3"></div>
+          <div class="slide"><img src="assets/banner-04.webp" alt="MEDIA SOLUTION banner 4"></div>
+        </div>
+      </div>
+      <div class="dots" id="dots"><span class="dot active"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+    </section>
+  </section>
+</main>
+<footer>© MEDIA SOLUTION LOCAL BTT • BROADCAST TECHNOLOGY TELECAST</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
+<script>
+const video=document.getElementById('video');
+const standby=document.getElementById('standby');
+const statusText=document.getElementById('status');
+const title=document.getElementById('channelTitle');
+let hls=null;
+
+function playChannel(button){
+  document.querySelectorAll('.channel').forEach(b=>b.classList.toggle('active',b===button));
+  const url=button.dataset.url;
+  title.textContent=button.dataset.name;
+  if(button.dataset.type==='youtube'){
+    statusText.textContent='Opening '+button.dataset.name+' YouTube Live in a new tab. Direct live video URL can be added later for in-player playback.';
+    window.open(url,'_blank','noopener');
+    return;
+  }
+  statusText.textContent='Connecting to '+button.dataset.name+'...';
+  standby.style.display='none';
+  if(hls){hls.destroy();hls=null;}
+  video.pause(); video.removeAttribute('src'); video.load();
+
+  if(video.canPlayType('application/vnd.apple.mpegurl')){
+    video.src=url;
+    video.play().then(()=>statusText.textContent='Playing '+button.dataset.name)
+      .catch(()=>statusText.textContent='Press Play to start '+button.dataset.name);
+  }else if(window.Hls && Hls.isSupported()){
+    hls=new Hls({enableWorker:true, lowLatencyMode:false});
+    hls.loadSource(url); hls.attachMedia(video);
+    hls.on(Hls.Events.MANIFEST_PARSED,()=>{
+      video.play().then(()=>statusText.textContent='Playing '+button.dataset.name)
+        .catch(()=>statusText.textContent='Press Play to start '+button.dataset.name);
+    });
+    hls.on(Hls.Events.ERROR,(event,data)=>{
+      if(data.fatal) statusText.textContent='Stream unavailable or network/CORS issue: '+button.dataset.name;
+    });
+  }else{
+    statusText.textContent='This browser does not support HLS playback.';
+  }
+}
+document.querySelectorAll('.channel').forEach(button=>button.addEventListener('click',()=>playChannel(button)));
+video.addEventListener('playing',()=>{standby.style.display='none';statusText.textContent='Playing '+title.textContent;});
+video.addEventListener('error',()=>{statusText.textContent='Unable to play this stream. Check the stream URL or browser access.';});
+
+// Slide the four supplied MEDIA SOLUTION banners horizontally every 5 seconds.
+const slideTrack=document.getElementById('slideTrack');
+const slides=[...slideTrack.querySelectorAll('.slide')];
+const dots=[...document.querySelectorAll('.dot')];
+let slideIndex=0;
+function showSlide(index){
+  slideIndex=(index+slides.length)%slides.length;
+  slideTrack.style.transform=`translateX(-${slideIndex*100}%)`;
+  dots.forEach((dot,i)=>dot.classList.toggle('active',i===slideIndex));
+}
+setInterval(()=>showSlide(slideIndex+1),5000);
+</script>
+</body>
+</html>
