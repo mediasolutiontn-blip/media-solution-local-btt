@@ -550,6 +550,10 @@ const title=document.getElementById('channelTitle');
 let hls=null;
 let dashPlayer=null;
 let hasSelectedChannel=false;
+let currentChannelButton=null;
+let reconnectTimer=null;
+let reconnectAttempts=0;
+let playbackGeneration=0;
 const mobileLandscapeQuery=window.matchMedia("(max-width: 760px) and (orientation: landscape)");
 function updateMobileLandscapePlayer(){
   document.body.classList.toggle("mobile-landscape-player",hasSelectedChannel && mobileLandscapeQuery.matches);
@@ -558,16 +562,42 @@ mobileLandscapeQuery.addEventListener?.("change",updateMobileLandscapePlayer);
 window.addEventListener("orientationchange",updateMobileLandscapePlayer);
 window.addEventListener("resize",updateMobileLandscapePlayer);
 
+function clearReconnectTimer(){
+  if(reconnectTimer){clearTimeout(reconnectTimer);reconnectTimer=null;}
+}
+function scheduleReconnect(reason){
+  if(!currentChannelButton || reconnectTimer) return;
+  const generation=playbackGeneration;
+  reconnectAttempts++;
+  const delay=Math.min(15000,2000*Math.pow(1.5,Math.min(reconnectAttempts-1,5)));
+  statusText.textContent=reason+' — reconnecting in '+Math.ceil(delay/1000)+'s (attempt '+reconnectAttempts+')';
+  reconnectTimer=setTimeout(()=>{
+    reconnectTimer=null;
+    if(generation!==playbackGeneration || !currentChannelButton) return;
+    startChannelPlayback(currentChannelButton,true);
+  },delay);
+}
 function playChannel(button){
+  playbackGeneration++;
+  clearReconnectTimer();
+  reconnectAttempts=0;
+  currentChannelButton=button;
+  hasSelectedChannel=true;
+  updateMobileLandscapePlayer();
   document.querySelectorAll('.channel').forEach(b=>b.classList.toggle('active',b===button));
-  const url=button.dataset.url;
   title.textContent=button.dataset.name;
   if(button.dataset.type==='youtube'){
+    currentChannelButton=null;
     statusText.textContent='Opening '+button.dataset.name+' YouTube Live in a new tab. Direct live video URL can be added later for in-player playback.';
-    window.open(url,'_blank','noopener');
+    window.open(button.dataset.url,'_blank','noopener');
     return;
   }
-  statusText.textContent='Connecting to '+button.dataset.name+'...';
+  startChannelPlayback(button,false);
+}
+function startChannelPlayback(button,isReconnect){
+  const generation=playbackGeneration;
+  const url=button.dataset.url;
+  statusText.textContent=(isReconnect?'Reconnecting to ':'Connecting to ')+button.dataset.name+'...';
   standby.style.display='none';
   if(hls){hls.destroy();hls=null;}
   if(dashPlayer){dashPlayer.reset();dashPlayer=null;}
@@ -578,26 +608,41 @@ function playChannel(button){
       dashPlayer=dashjs.MediaPlayer().create();
       dashPlayer.initialize(video,url,true);
       dashPlayer.on(dashjs.MediaPlayer.events.ERROR,()=>{
-        statusText.textContent='DASH stream unavailable, DRM restricted, or network/CORS issue: '+button.dataset.name;
+        if(generation===playbackGeneration) scheduleReconnect('Stream interrupted');
       });
-      video.play().then(()=>statusText.textContent='Playing '+button.dataset.name)
-        .catch(()=>statusText.textContent='DASH stream loaded. Press Play to start '+button.dataset.name);
+      video.play().then(()=>{if(generation===playbackGeneration) statusText.textContent='Playing '+button.dataset.name;})
+        .catch(()=>{if(generation===playbackGeneration) statusText.textContent='Stream loaded. Press Play to start '+button.dataset.name;});
     }else{
       statusText.textContent='DASH playback library could not be loaded. Check your internet connection.';
+      scheduleReconnect('Playback library unavailable');
     }
   }else if(video.canPlayType('application/vnd.apple.mpegurl')){
     video.src=url;
-    video.play().then(()=>statusText.textContent='Playing '+button.dataset.name)
-      .catch(()=>statusText.textContent='Press Play to start '+button.dataset.name);
+    video.play().then(()=>{if(generation===playbackGeneration) statusText.textContent='Playing '+button.dataset.name;})
+      .catch(()=>{if(generation===playbackGeneration) scheduleReconnect('Stream did not start');});
   }else if(window.Hls && Hls.isSupported()){
-    hls=new Hls({enableWorker:true, lowLatencyMode:false});
-    hls.loadSource(url); hls.attachMedia(video);
-    hls.on(Hls.Events.MANIFEST_PARSED,()=>{
-      video.play().then(()=>statusText.textContent='Playing '+button.dataset.name)
-        .catch(()=>statusText.textContent='Press Play to start '+button.dataset.name);
+    hls=new Hls({enableWorker:true,lowLatencyMode:false});
+    const activeHls=hls;
+    activeHls.loadSource(url);
+    activeHls.attachMedia(video);
+    activeHls.on(Hls.Events.MANIFEST_PARSED,()=>{
+      if(generation!==playbackGeneration) return;
+      video.play().then(()=>{if(generation===playbackGeneration) statusText.textContent='Playing '+button.dataset.name;})
+        .catch(()=>{if(generation===playbackGeneration) statusText.textContent='Press Play to start '+button.dataset.name;});
     });
-    hls.on(Hls.Events.ERROR,(event,data)=>{
-      if(data.fatal) statusText.textContent='Stream unavailable or network/CORS issue: '+button.dataset.name;
+    activeHls.on(Hls.Events.ERROR,(event,data)=>{
+      if(generation!==playbackGeneration || !data.fatal) return;
+      if(data.type===Hls.ErrorTypes.NETWORK_ERROR){
+        statusText.textContent='Network interrupted. Reconnecting '+button.dataset.name+'...';
+        try{activeHls.startLoad();}catch(e){scheduleReconnect('Network interrupted');}
+        setTimeout(()=>{
+          if(generation===playbackGeneration && hls===activeHls && video.readyState<2) scheduleReconnect('Stream connection lost');
+        },5000);
+      }else if(data.type===Hls.ErrorTypes.MEDIA_ERROR){
+        try{activeHls.recoverMediaError();}catch(e){scheduleReconnect('Playback error');}
+      }else{
+        scheduleReconnect('Stream error');
+      }
     });
   }else{
     statusText.textContent='This browser does not support HLS playback.';
@@ -605,12 +650,19 @@ function playChannel(button){
 }
 document.querySelectorAll('.channel').forEach(button=>button.addEventListener('click',()=>playChannel(button)));
 
+window.addEventListener('online',()=>{
+  if(currentChannelButton && !reconnectTimer) scheduleReconnect('Internet connection restored');
+});
+document.querySelectorAll('.channel').forEach(button=>button.addEventListener('click',()=>playChannel(button)));
+
 // Local TV and Satellite TV lists are shown in their separate panels.
 const localChannelList=document.getElementById('channelList');
 const satellitePanel=document.getElementById('satellitePanel');
 
-video.addEventListener('playing',()=>{standby.style.display='none';statusText.textContent='Playing '+title.textContent;});
-video.addEventListener('error',()=>{statusText.textContent='Unable to play this stream. Check the stream URL or browser access.';});
+video.addEventListener('playing',()=>{standby.style.display='none';reconnectAttempts=0;statusText.textContent='Playing '+title.textContent;});
+video.addEventListener('error',()=>{
+  if(currentChannelButton) scheduleReconnect('Video stream interrupted');
+});
 
 // Automatic horizontal advertisement slideshow. TV remote controls channels only.
 const slideTrack=document.getElementById('slideTrack');
