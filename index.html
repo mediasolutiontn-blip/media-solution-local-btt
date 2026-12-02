@@ -480,12 +480,14 @@ footer{text-align:center;color:#71859d;font-size:10px;padding:0 15px 18px;letter
 <footer>© MEDIA SOLUTION LOCAL BTT • BROADCAST TECHNOLOGY TELECAST</footer>
 
 <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
+<script src="https://cdn.jsdelivr.net/npm/dashjs@latest/dist/dash.all.min.js"></script>
 <script>
 const video=document.getElementById('video');
 const standby=document.getElementById('standby');
 const statusText=document.getElementById('status');
 const title=document.getElementById('channelTitle');
 let hls=null;
+let dashPlayer=null;
 let hasSelectedChannel=false;
 const mobileLandscapeQuery=window.matchMedia("(max-width: 760px) and (orientation: landscape)");
 function updateMobileLandscapePlayer(){
@@ -507,9 +509,22 @@ function playChannel(button){
   statusText.textContent='Connecting to '+button.dataset.name+'...';
   standby.style.display='none';
   if(hls){hls.destroy();hls=null;}
+  if(dashPlayer){dashPlayer.reset();dashPlayer=null;}
   video.pause(); video.removeAttribute('src'); video.load();
 
-  if(video.canPlayType('application/vnd.apple.mpegurl')){
+  if(/\\.mpd(?:$|\\?)/i.test(url)){
+    if(window.dashjs && dashjs.MediaPlayer){
+      dashPlayer=dashjs.MediaPlayer().create();
+      dashPlayer.initialize(video,url,true);
+      dashPlayer.on(dashjs.MediaPlayer.events.ERROR,()=>{
+        statusText.textContent='DASH stream unavailable, DRM restricted, or network/CORS issue: '+button.dataset.name;
+      });
+      video.play().then(()=>statusText.textContent='Playing '+button.dataset.name)
+        .catch(()=>statusText.textContent='DASH stream loaded. Press Play to start '+button.dataset.name);
+    }else{
+      statusText.textContent='DASH playback library could not be loaded. Check your internet connection.';
+    }
+  }else if(video.canPlayType('application/vnd.apple.mpegurl')){
     video.src=url;
     video.play().then(()=>statusText.textContent='Playing '+button.dataset.name)
       .catch(()=>statusText.textContent='Press Play to start '+button.dataset.name);
