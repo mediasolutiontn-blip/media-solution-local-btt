@@ -260,7 +260,7 @@ footer{text-align:center;color:#71859d;font-size:10px;padding:0 15px 18px;letter
   <aside class="sidebar">
     <div class="channel-category-head">
       <button type="button" class="category-tab category-active" id="localTvTab" aria-pressed="true">LOCAL TV</button>
-      <button type="button" class="category-tab" id="satelliteTvTab" aria-pressed="false">SATELLITE TV</button>
+      
     </div>
     <div class="channel-list" id="channelList">
       <button class="channel active" data-name="MS TV" data-url="https://hit-yet-currently-neil.trycloudflare.com/mystream/index.m3u8">
@@ -336,7 +336,7 @@ footer{text-align:center;color:#71859d;font-size:10px;padding:0 15px 18px;letter
       </div>
     </section>
   </section>
-  <aside class="satellite-panel" id="satellitePanel" hidden>
+  <aside class="satellite-panel" id="satellitePanel">
     <div class="satellite-panel-heading">SATELLITE TV</div>
     <div class="channel-list satellite-channel-list" id="satelliteChannelList">
       <button class="channel" data-name="POLIMER NEWS" data-url="https://cdn.pishow.tv/ott/live/1245/master.m3u8?utm_source=chatgpt.com">
@@ -390,23 +390,9 @@ function playChannel(button){
 }
 document.querySelectorAll('.channel').forEach(button=>button.addEventListener('click',()=>playChannel(button)));
 
-// Switch between Local TV and Satellite TV channel lists.
-const localTvTab=document.getElementById('localTvTab');
-const satelliteTvTab=document.getElementById('satelliteTvTab');
+// Local TV and Satellite TV lists are shown in their separate panels.
 const localChannelList=document.getElementById('channelList');
-const satelliteChannelList=document.getElementById('satelliteChannelList');
 const satellitePanel=document.getElementById('satellitePanel');
-function showChannelCategory(category){
-  const isLocal=category==='local';
-  localChannelList.hidden=!isLocal;
-  satellitePanel.hidden=isLocal;
-  localTvTab.classList.toggle('category-active',isLocal);
-  satelliteTvTab.classList.toggle('category-active',!isLocal);
-  localTvTab.setAttribute('aria-pressed',String(isLocal));
-  satelliteTvTab.setAttribute('aria-pressed',String(!isLocal));
-}
-localTvTab.addEventListener('click',()=>showChannelCategory('local'));
-satelliteTvTab.addEventListener('click',()=>showChannelCategory('satellite'));
 
 video.addEventListener('playing',()=>{standby.style.display='none';statusText.textContent='Playing '+title.textContent;});
 video.addEventListener('error',()=>{statusText.textContent='Unable to play this stream. Check the stream URL or browser access.';});
