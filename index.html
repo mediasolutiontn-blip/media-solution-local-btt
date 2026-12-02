@@ -84,6 +84,46 @@ footer{text-align:center;color:#71859d;font-size:10px;padding:0 15px 18px;letter
 .dot{width:7px;height:7px;border-radius:50%;background:#647991;transition:all .3s}
 .dot.active{background:var(--gold);width:20px;border-radius:8px}
 @media(max-width:760px){.slides{min-height:0;aspect-ratio:4.8/1}.slide{min-height:0}}
+
+/* Desktop: fit the complete BTT portal inside one viewport */
+@media (min-width:761px){
+  html,body{width:100%;height:100%;min-height:0;overflow:hidden}
+  header{height:clamp(62px,8vh,78px);padding:7px 18px;gap:14px}
+  .brand-logo{height:54px;width:78px}
+  .layout{
+    height:calc(100dvh - clamp(62px,8vh,78px));
+    min-height:0;
+    grid-template-columns:270px minmax(0,1fr);
+    gap:12px;
+    padding:10px 14px 12px;
+    overflow:hidden;
+  }
+  .sidebar{
+    height:100%;min-height:0;max-height:100%;
+    position:relative;top:auto;
+  }
+  .content{
+    height:100%;min-height:0;overflow:hidden;
+    display:grid;grid-template-rows:minmax(0,1fr) minmax(125px,21vh);
+    gap:10px;
+  }
+  .player-panel{min-height:0;display:flex;flex-direction:column}
+  .video-wrap{flex:1 1 auto;min-height:0;aspect-ratio:auto}
+  video{min-height:0}
+  .player-status{min-height:30px;flex:0 0 30px;padding:7px 12px}
+  .banner-panel{min-height:0;padding:8px 10px;display:flex;flex-direction:column}
+  .banner-heading{flex:0 0 auto;margin:0 2px 6px}
+  .slides{flex:1 1 auto;min-height:0;height:auto;aspect-ratio:auto}
+  .slide{height:100%;aspect-ratio:auto}
+  .dots{flex:0 0 7px;margin-top:5px}
+  footer{display:none}
+}
+/* Smaller screens remain scrollable and keep controls accessible */
+@media (max-width:760px){
+  html,body{height:auto;min-height:100%;overflow:auto}
+  .layout{height:auto;overflow:visible}
+}
+
 </style>
 </head>
 <body>
