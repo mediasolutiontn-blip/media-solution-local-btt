@@ -268,6 +268,40 @@ footer{text-align:center;color:#71859d;font-size:10px;padding:0 15px 18px;letter
 .satellite-panel-heading{
  font-weight:900!important;
 }
+
+/* Mobile landscape: expand only the selected TV player to the full screen */
+@media (max-width:760px) and (orientation:landscape){
+  body.mobile-landscape-player{overflow:hidden!important}
+  body.mobile-landscape-player header,
+  body.mobile-landscape-player .sidebar,
+  body.mobile-landscape-player .satellite-panel,
+  body.mobile-landscape-player .banner-panel{display:none!important}
+  body.mobile-landscape-player .layout{
+    display:block!important;width:100vw!important;height:100dvh!important;
+    min-height:100dvh!important;margin:0!important;padding:0!important;
+    overflow:hidden!important
+  }
+  body.mobile-landscape-player .content{display:block!important;width:100%!important;height:100%!important}
+  body.mobile-landscape-player .player-panel{
+    position:fixed!important;inset:0!important;z-index:99999!important;
+    width:100vw!important;height:100dvh!important;min-height:100dvh!important;
+    margin:0!important;border:0!important;border-radius:0!important;
+    box-shadow:none!important;overflow:hidden!important;background:#000!important
+  }
+  body.mobile-landscape-player .panel-top,
+  body.mobile-landscape-player .player-status{display:none!important}
+  body.mobile-landscape-player .video-wrap{
+    width:100vw!important;height:100dvh!important;max-height:100dvh!important;
+    aspect-ratio:auto!important;margin:0!important;background:#000!important
+  }
+  body.mobile-landscape-player video{
+    display:block!important;width:100%!important;height:100%!important;
+    max-width:100vw!important;max-height:100dvh!important;
+    object-fit:contain!important;background:#000!important
+  }
+  body.mobile-landscape-player .standby{width:100%;height:100%}
+}
+
 </style>
 </head>
 <body>
@@ -447,6 +481,14 @@ const standby=document.getElementById('standby');
 const statusText=document.getElementById('status');
 const title=document.getElementById('channelTitle');
 let hls=null;
+let hasSelectedChannel=false;
+const mobileLandscapeQuery=window.matchMedia("(max-width: 760px) and (orientation: landscape)");
+function updateMobileLandscapePlayer(){
+  document.body.classList.toggle("mobile-landscape-player",hasSelectedChannel && mobileLandscapeQuery.matches);
+}
+mobileLandscapeQuery.addEventListener?.("change",updateMobileLandscapePlayer);
+window.addEventListener("orientationchange",updateMobileLandscapePlayer);
+window.addEventListener("resize",updateMobileLandscapePlayer);
 
 function playChannel(button){
   document.querySelectorAll('.channel').forEach(b=>b.classList.toggle('active',b===button));
