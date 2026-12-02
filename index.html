@@ -211,6 +211,14 @@ footer{text-align:center;color:#71859d;font-size:10px;padding:0 15px 18px;letter
   .sidebar{grid-area:channels;grid-row:3}
 }
 
+
+/* Two category headings: Local TV active, Satellite TV area reserved for future channels */
+.channel-category-head{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:center;margin:3px 0 14px}
+.sidebar .channel-category-head h2{font-size:12px;letter-spacing:1px;text-align:center;margin:0;padding:10px 5px;border-radius:8px;border:1px solid #36516e;background:#0b1a2c;color:#aebdd0}
+.sidebar .channel-category-head h2.category-active{color:#101b2b;background:linear-gradient(135deg,#f0d17b,#c99a3c);border-color:#f0d17b;font-weight:900}
+.satellite-reserved{margin-top:14px;min-height:86px;border:1px dashed #536a82;border-radius:9px;padding:10px;display:flex;align-items:center;justify-content:center;background:#0a192b}
+.satellite-empty{color:#91a4ba;text-align:center;font-size:10px;line-height:1.5;letter-spacing:1px}
+
 </style>
 </head>
 <body>
@@ -225,7 +233,10 @@ footer{text-align:center;color:#71859d;font-size:10px;padding:0 15px 18px;letter
 
 <main class="layout">
   <aside class="sidebar">
-    <h2>LIVE CHANNELS</h2>
+    <div class="channel-category-head">
+      <h2 class="category-active">LOCAL TV</h2>
+      <h2 class="category-planned">SATELLITE TV</h2>
+    </div>
     <div class="channel-list" id="channelList">
       <button class="channel active" data-name="MS TV" data-url="https://hit-yet-currently-neil.trycloudflare.com/mystream/index.m3u8">
         <img src="assets/media-solution-logo.webp" alt="MS TV logo">
@@ -271,6 +282,9 @@ footer{text-align:center;color:#71859d;font-size:10px;padding:0 15px 18px;letter
         <img src="data:image/webp;base64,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" alt="SNR TV logo">
         <span><span class="name">SNR TV</span><div class="sub">LIVE CHANNEL</div></span>
       </button>
+    </div>
+    <div class="satellite-reserved" aria-label="Satellite TV channels area">
+      <div class="satellite-empty">SATELLITE TV CHANNELS WILL BE ADDED HERE</div>
     </div>
   </aside>
 
