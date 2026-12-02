@@ -123,7 +123,7 @@ footer{text-align:center;color:#71859d;font-size:10px;padding:0 15px 18px;letter
   .player-status{min-height:30px;flex:0 0 30px;padding:7px 12px}
   .banner-panel{min-height:0;padding:8px 10px;display:flex;flex-direction:column}
   .banner-heading{flex:0 0 auto;margin:0 2px 6px}
-  .slides{flex:1 1 auto;min-height:0;height:auto;aspect-ratio:auto}
+  .slides{flex:1 1 auto;min-height:0;height:auto;aspect-ratio:2/3}
   .slide{height:100%;aspect-ratio:auto}
   .dots{flex:0 0 7px;margin-top:5px}
   footer{display:none}
@@ -147,7 +147,7 @@ footer{text-align:center;color:#71859d;font-size:10px;padding:0 15px 18px;letter
   .banner-heading{flex:0 0 auto}
   .slides{flex:1 1 auto;min-height:0;height:auto;aspect-ratio:auto}
   .slide-track{flex-direction:column}
-  .slide{height:100%;aspect-ratio:auto;flex:0 0 100%}
+  .slide{height:100%;aspect-ratio:2/3;flex:0 0 100%}
 }
 @media (min-width:761px) and (max-width:1100px){
   html,body{height:auto;min-height:100%;overflow:auto}
@@ -156,9 +156,9 @@ footer{text-align:center;color:#71859d;font-size:10px;padding:0 15px 18px;letter
   .content{display:contents}
   .player-panel{grid-column:2;grid-row:1}
   .banner-panel{grid-column:2;grid-row:2;min-height:280px}
-  .slides{height:220px;min-height:0;aspect-ratio:auto}
+  .slides{height:420px;min-height:0;aspect-ratio:2/3;max-height:65vh}
   .slide-track{flex-direction:column}
-  .slide{height:220px;aspect-ratio:auto}
+  .slide{height:100%;aspect-ratio:2/3}
 }
 @media(max-width:760px){
   html,body{height:auto;min-height:100%;overflow:auto}
@@ -171,7 +171,6 @@ footer{text-align:center;color:#71859d;font-size:10px;padding:0 15px 18px;letter
   .slide-track{flex-direction:row}
   .slide{height:100%;aspect-ratio:2/3;flex:0 0 100%}
   .slide img{object-fit:contain}
-  .ad-remote button{height:38px;min-width:48px}
 }
 
 </style>
@@ -253,16 +252,13 @@ footer{text-align:center;color:#71859d;font-size:10px;padding:0 15px 18px;letter
     </section>
 
     <section class="banner-panel">
-      <div class="banner-heading"><strong>ADVERTISEMENT</strong><span>MEDIA SOLUTION</span></div>\n      <div class="ad-remote" role="group" aria-label="Advertisement remote controls"><button type="button" id="adPrev" aria-label="Previous advertisement">▲</button><button type="button" id="adSelect" aria-label="Select advertisement">OK</button><button type="button" id="adNext" aria-label="Next advertisement">▼</button></div>
-      <div class="slides" id="slides">
+      <div class="banner-heading"><strong>ADVERTISEMENT</strong><span>MEDIA SOLUTION</span></div>\n      <div class="slides" id="adSlides">
         <div class="slide-track" id="slideTrack">
-          <div class="slide"><img src="assets/banner-01.webp" alt="MEDIA SOLUTION banner 1"></div>
-          <div class="slide"><img src="assets/banner-02.webp" alt="MEDIA SOLUTION banner 2"></div>
-          <div class="slide"><img src="assets/banner-03.webp" alt="MEDIA SOLUTION banner 3"></div>
-          
+          <div class="slide"><img src="assets/advert-01.webp" alt="MEDIA SOLUTION RTMP and broadcast services"></div>
+          <div class="slide"><img src="assets/advert-02.webp" alt="MEDIA SOLUTION Event Coverage"></div>
+          <div class="slide"><img src="assets/advert-03.webp" alt="MEDIA SOLUTION Studio and Solution opening"></div>
         </div>
       </div>
-      <div class="dots" id="dots"><span class="dot active"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
     </section>
   </section>
 </main>
@@ -312,29 +308,15 @@ document.querySelectorAll('.channel').forEach(button=>button.addEventListener('c
 video.addEventListener('playing',()=>{standby.style.display='none';statusText.textContent='Playing '+title.textContent;});
 video.addEventListener('error',()=>{statusText.textContent='Unable to play this stream. Check the stream URL or browser access.';});
 
-// Vertical advertisement carousel. TV remote Up/Down changes slides; OK pauses/resumes.
+// Automatic three-poster vertical advertisement loop. No remote controls.
 const slideTrack=document.getElementById('slideTrack');
 const slides=[...slideTrack.querySelectorAll('.slide')];
-const dots=[...document.querySelectorAll('.dot')];
 let slideIndex=0;
 function showSlide(index){
   slideIndex=(index+slides.length)%slides.length;
   slideTrack.style.transform=`translateY(-${slideIndex*100}%)`;
-  dots.forEach((dot,i)=>dot.classList.toggle('active',i===slideIndex));
 }
-let adPaused=false;
-let adTimer=setInterval(()=>{if(!adPaused)showSlide(slideIndex+1)},5000);
-function toggleAdPause(){adPaused=!adPaused;document.getElementById('adSelect').textContent=adPaused?'PLAY':'OK';}
-document.getElementById('adPrev').addEventListener('click',()=>showSlide(slideIndex-1));
-document.getElementById('adNext').addEventListener('click',()=>showSlide(slideIndex+1));
-document.getElementById('adSelect').addEventListener('click',toggleAdPause);
-document.addEventListener('keydown',event=>{
-  if(['ArrowUp','ArrowDown','Enter',' '].includes(event.key) && !['INPUT','TEXTAREA'].includes(document.activeElement.tagName)){
-    if(event.key==='ArrowUp'){event.preventDefault();showSlide(slideIndex-1);}
-    else if(event.key==='ArrowDown'){event.preventDefault();showSlide(slideIndex+1);}
-    else if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleAdPause();}
-  }
-});
+if(slides.length>1)setInterval(()=>showSlide(slideIndex+1),6000);
 </script>
 </body>
 </html>
