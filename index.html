@@ -227,6 +227,23 @@ footer{text-align:center;color:#71859d;font-size:10px;padding:0 15px 18px;letter
 .satellite-channel-list{margin-top:0}
 .satellite-empty{color:#aebdd0;text-align:center;font-size:11px;line-height:1.5;letter-spacing:.5px;padding:13px 8px;border:1px dashed #536a82;border-radius:9px;background:#0a192b}
 
+
+/* Satellite TV list sits in its own panel to the RIGHT of the live player */
+.satellite-panel{background:linear-gradient(180deg,#10243d,#0a192c);border:1px solid #29415d;border-radius:13px;padding:14px;min-width:0;overflow-y:auto}
+.satellite-panel[hidden]{display:none!important}
+.satellite-panel-heading{color:var(--gold);font-size:13px;font-weight:900;letter-spacing:1.4px;text-align:center;padding:11px 6px;margin-bottom:12px;border:1px solid #36516e;border-radius:8px;background:#0b1a2c}
+.satellite-channel-list{display:flex;flex-direction:column;gap:10px}
+.satellite-empty{color:#aebdd0;text-align:center;font-size:11px;line-height:1.5;letter-spacing:.5px;padding:14px 8px;border:1px dashed #536a82;border-radius:9px;background:#0a192b}
+@media(min-width:761px){
+ .layout{grid-template-columns:250px minmax(0,1fr) 250px!important}
+ .satellite-panel{grid-column:3;grid-row:1;max-height:calc(100dvh - 100px)}
+}
+@media(max-width:760px){
+ .layout{grid-template-areas:"player" "channels" "satellite" "banner"!important}
+ .satellite-panel{grid-area:satellite;grid-column:1;grid-row:3;max-height:none}
+ .banner-panel{grid-row:4!important}
+}
+
 </style>
 </head>
 <body>
@@ -291,10 +308,6 @@ footer{text-align:center;color:#71859d;font-size:10px;padding:0 15px 18px;letter
         <span><span class="name">SNR TV</span><div class="sub">LIVE CHANNEL</div></span>
       </button>
     </div>
-    <div class="channel-list satellite-channel-list" id="satelliteChannelList" hidden>
-      <div class="satellite-empty">SATELLITE TV CHANNEL LIST</div>
-      <div class="satellite-empty">No satellite channels added yet. Channel list will appear here.</div>
-    </div>
   </aside>
 
   <section class="content">
@@ -323,6 +336,12 @@ footer{text-align:center;color:#71859d;font-size:10px;padding:0 15px 18px;letter
       </div>
     </section>
   </section>
+  <aside class="satellite-panel" id="satellitePanel" hidden>
+    <div class="satellite-panel-heading">SATELLITE TV</div>
+    <div class="channel-list satellite-channel-list" id="satelliteChannelList">
+      <div class="satellite-empty">No satellite channels added yet.</div>
+    </div>
+  </aside>
 </main>
 <footer>© MEDIA SOLUTION LOCAL BTT • BROADCAST TECHNOLOGY TELECAST</footer>
 
@@ -373,10 +392,11 @@ const localTvTab=document.getElementById('localTvTab');
 const satelliteTvTab=document.getElementById('satelliteTvTab');
 const localChannelList=document.getElementById('channelList');
 const satelliteChannelList=document.getElementById('satelliteChannelList');
+const satellitePanel=document.getElementById('satellitePanel');
 function showChannelCategory(category){
   const isLocal=category==='local';
   localChannelList.hidden=!isLocal;
-  satelliteChannelList.hidden=isLocal;
+  satellitePanel.hidden=isLocal;
   localTvTab.classList.toggle('category-active',isLocal);
   satelliteTvTab.classList.toggle('category-active',!isLocal);
   localTvTab.setAttribute('aria-pressed',String(isLocal));
