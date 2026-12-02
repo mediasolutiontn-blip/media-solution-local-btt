@@ -270,7 +270,7 @@ footer{text-align:center;color:#71859d;font-size:10px;padding:0 15px 18px;letter
 }
 
 /* Mobile landscape: expand only the selected TV player to the full screen */
-@media (max-width:760px) and (orientation:landscape){
+@media (orientation:landscape) and (max-height:600px){
   body.mobile-landscape-player{overflow:hidden!important}
   body.mobile-landscape-player header,
   body.mobile-landscape-player .sidebar,
@@ -572,7 +572,7 @@ let currentChannelButton=null;
 let reconnectTimer=null;
 let reconnectAttempts=0;
 let playbackGeneration=0;
-const mobileLandscapeQuery=window.matchMedia("(max-width: 760px) and (orientation: landscape)");
+const mobileLandscapeQuery=window.matchMedia("(orientation: landscape) and (max-height: 600px)");
 function updateMobileLandscapePlayer(){
   document.body.classList.toggle("mobile-landscape-player",hasSelectedChannel && mobileLandscapeQuery.matches);
 }
