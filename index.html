@@ -185,6 +185,32 @@ footer{text-align:center;color:#71859d;font-size:10px;padding:0 15px 18px;letter
   .video-wrap video{width:100%;height:100%;aspect-ratio:16/9;object-fit:contain}
 }
 
+
+/* Restore the original below-player promo strip; never attach it to TV remote keys */
+@media (min-width:761px){
+  .layout{grid-template-columns:250px minmax(0,1fr)!important}
+  .content{grid-column:2;grid-row:1;display:grid!important;grid-template-rows:minmax(0,1fr) minmax(105px,18vh);gap:10px;min-width:0;min-height:0;height:100%;overflow:hidden}
+  .player-panel{grid-column:auto;grid-row:1;min-width:0;min-height:0}
+  .video-wrap{min-height:0}
+  .banner-panel{grid-column:auto;grid-row:2;display:flex;flex-direction:column;min-height:0;height:100%;padding:7px 10px;gap:5px}
+  .banner-heading{flex:0 0 auto;margin:0 2px 2px}
+  .slides{flex:1 1 auto;min-height:0;height:auto;aspect-ratio:auto;overflow:hidden}
+  .slide-track{display:flex;flex-direction:row;width:100%;height:100%;transition:transform .65s ease}
+  .slide{display:block;flex:0 0 100%;width:100%;height:100%;min-height:0;aspect-ratio:auto;padding:0;background:#05080d}
+  .slide img{display:block;width:100%;height:100%;object-fit:contain}
+}
+@media (max-width:760px){
+  .layout{grid-template-areas:"player" "banner" "channels"!important}
+  .content{display:contents!important}
+  .player-panel{grid-area:player}
+  .banner-panel{grid-area:banner;grid-column:1;grid-row:2;width:100%;min-width:0;min-height:105px;margin:0}
+  .slides{height:76px;min-height:0;aspect-ratio:auto;overflow:hidden}
+  .slide-track{display:flex;flex-direction:row;width:100%;height:100%;transition:transform .65s ease}
+  .slide{display:block;flex:0 0 100%;height:100%;min-height:0;aspect-ratio:auto;padding:0}
+  .slide img{width:100%;height:100%;object-fit:contain}
+  .sidebar{grid-area:channels;grid-row:3}
+}
+
 </style>
 </head>
 <body>
@@ -262,6 +288,16 @@ footer{text-align:center;color:#71859d;font-size:10px;padding:0 15px 18px;letter
       </div>
       <div class="player-status"><span id="status">Select a channel to start playback</span><span>HLS PLAYER</span></div>
     </section>
+    <section class="banner-panel" aria-label="Advertisement slideshow">
+      <div class="banner-heading"><strong>ADVERTISEMENT</strong><span>MEDIA SOLUTION</span></div>
+      <div class="slides" id="adSlides">
+        <div class="slide-track" id="slideTrack">
+          <div class="slide"><img src="assets/advert-01.webp" alt="MEDIA SOLUTION RTMP and broadcast services"></div>
+          <div class="slide"><img src="assets/advert-02.webp" alt="MEDIA SOLUTION Event Coverage"></div>
+          <div class="slide"><img src="assets/advert-03.webp" alt="MEDIA SOLUTION Studio and Solution"></div>
+        </div>
+      </div>
+    </section>
   </section>
 </main>
 <footer>© MEDIA SOLUTION LOCAL BTT • BROADCAST TECHNOLOGY TELECAST</footer>
@@ -310,15 +346,17 @@ document.querySelectorAll('.channel').forEach(button=>button.addEventListener('c
 video.addEventListener('playing',()=>{standby.style.display='none';statusText.textContent='Playing '+title.textContent;});
 video.addEventListener('error',()=>{statusText.textContent='Unable to play this stream. Check the stream URL or browser access.';});
 
-// Automatic three-poster vertical advertisement loop. No remote controls.
+// Automatic horizontal advertisement slideshow. TV remote controls channels only.
 const slideTrack=document.getElementById('slideTrack');
-const slides=[...slideTrack.querySelectorAll('.slide')];
-let slideIndex=0;
-function showSlide(index){
-  slideIndex=(index+slides.length)%slides.length;
-  slideTrack.style.transform=`translateY(-${slideIndex*100}%)`;
+if(slideTrack){
+  const slides=[...slideTrack.querySelectorAll('.slide')];
+  let slideIndex=0;
+  function showSlide(index){
+    slideIndex=(index+slides.length)%slides.length;
+    slideTrack.style.transform=`translateX(-${slideIndex*100}%)`;
+  }
+  if(slides.length>1)setInterval(()=>showSlide(slideIndex+1),6000);
 }
-if(slides.length>1)setInterval(()=>showSlide(slideIndex+1),6000);
 </script>
 </body>
 </html>
