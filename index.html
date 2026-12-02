@@ -302,6 +302,24 @@ footer{text-align:center;color:#71859d;font-size:10px;padding:0 15px 18px;letter
   body.mobile-landscape-player .standby{width:100%;height:100%}
 }
 
+
+/* Small independent order numbers for Local TV and Satellite TV channels */
+#channelList{counter-reset:local-tv-order}
+#satelliteChannelList{counter-reset:satellite-tv-order}
+#channelList .channel{counter-increment:local-tv-order;position:relative}
+#satelliteChannelList .channel{counter-increment:satellite-tv-order;position:relative}
+#channelList .channel::before,
+#satelliteChannelList .channel::before{
+  position:absolute;top:4px;left:4px;z-index:2;
+  min-width:17px;height:17px;padding:0 3px;
+  display:flex;align-items:center;justify-content:center;
+  box-sizing:border-box;border-radius:9px;
+  background:#d5ad55;color:#10243d;
+  border:1px solid #fff7;font-size:10px;font-weight:800;
+  line-height:1;box-shadow:0 1px 3px #0008;
+}
+#channelList .channel::before{content:counter(local-tv-order)}
+#satelliteChannelList .channel::before{content:counter(satellite-tv-order)}
 </style>
 </head>
 <body>
