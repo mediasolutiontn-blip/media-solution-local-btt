@@ -219,6 +219,14 @@ footer{text-align:center;color:#71859d;font-size:10px;padding:0 15px 18px;letter
 .satellite-reserved{margin-top:14px;min-height:86px;border:1px dashed #536a82;border-radius:9px;padding:10px;display:flex;align-items:center;justify-content:center;background:#0a192b}
 .satellite-empty{color:#91a4ba;text-align:center;font-size:10px;line-height:1.5;letter-spacing:1px}
 
+
+/* Clickable Local TV / Satellite TV category tabs */
+.channel-category-head{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:center;margin:3px 0 14px}
+.sidebar .channel-category-head .category-tab{font-size:12px;letter-spacing:1px;text-align:center;margin:0;padding:10px 5px;border-radius:8px;border:1px solid #36516e;background:#0b1a2c;color:#aebdd0;font-weight:800;cursor:pointer}
+.sidebar .channel-category-head .category-tab.category-active{color:#101b2b;background:linear-gradient(135deg,#f0d17b,#c99a3c);border-color:#f0d17b}
+.satellite-channel-list{margin-top:0}
+.satellite-empty{color:#aebdd0;text-align:center;font-size:11px;line-height:1.5;letter-spacing:.5px;padding:13px 8px;border:1px dashed #536a82;border-radius:9px;background:#0a192b}
+
 </style>
 </head>
 <body>
@@ -234,8 +242,8 @@ footer{text-align:center;color:#71859d;font-size:10px;padding:0 15px 18px;letter
 <main class="layout">
   <aside class="sidebar">
     <div class="channel-category-head">
-      <h2 class="category-active">LOCAL TV</h2>
-      <h2 class="category-planned">SATELLITE TV</h2>
+      <button type="button" class="category-tab category-active" id="localTvTab" aria-pressed="true">LOCAL TV</button>
+      <button type="button" class="category-tab" id="satelliteTvTab" aria-pressed="false">SATELLITE TV</button>
     </div>
     <div class="channel-list" id="channelList">
       <button class="channel active" data-name="MS TV" data-url="https://hit-yet-currently-neil.trycloudflare.com/mystream/index.m3u8">
@@ -283,8 +291,9 @@ footer{text-align:center;color:#71859d;font-size:10px;padding:0 15px 18px;letter
         <span><span class="name">SNR TV</span><div class="sub">LIVE CHANNEL</div></span>
       </button>
     </div>
-    <div class="satellite-reserved" aria-label="Satellite TV channels area">
-      <div class="satellite-empty">SATELLITE TV CHANNELS WILL BE ADDED HERE</div>
+    <div class="channel-list satellite-channel-list" id="satelliteChannelList" hidden>
+      <div class="satellite-empty">SATELLITE TV CHANNEL LIST</div>
+      <div class="satellite-empty">No satellite channels added yet. Channel list will appear here.</div>
     </div>
   </aside>
 
@@ -358,6 +367,24 @@ function playChannel(button){
   }
 }
 document.querySelectorAll('.channel').forEach(button=>button.addEventListener('click',()=>playChannel(button)));
+
+// Switch between Local TV and Satellite TV channel lists.
+const localTvTab=document.getElementById('localTvTab');
+const satelliteTvTab=document.getElementById('satelliteTvTab');
+const localChannelList=document.getElementById('channelList');
+const satelliteChannelList=document.getElementById('satelliteChannelList');
+function showChannelCategory(category){
+  const isLocal=category==='local';
+  localChannelList.hidden=!isLocal;
+  satelliteChannelList.hidden=isLocal;
+  localTvTab.classList.toggle('category-active',isLocal);
+  satelliteTvTab.classList.toggle('category-active',!isLocal);
+  localTvTab.setAttribute('aria-pressed',String(isLocal));
+  satelliteTvTab.setAttribute('aria-pressed',String(!isLocal));
+}
+localTvTab.addEventListener('click',()=>showChannelCategory('local'));
+satelliteTvTab.addEventListener('click',()=>showChannelCategory('satellite'));
+
 video.addEventListener('playing',()=>{standby.style.display='none';statusText.textContent='Playing '+title.textContent;});
 video.addEventListener('error',()=>{statusText.textContent='Unable to play this stream. Check the stream URL or browser access.';});
 
