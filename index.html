@@ -409,6 +409,67 @@ body.mobile-landscape-player .ms-coming-soon{position:absolute!important;inset:0
  body.mobile-landscape-player .video-wrap{position:absolute!important;inset:0!important;width:100vw!important;height:100%!important;min-height:0!important;max-height:none!important;aspect-ratio:auto!important;margin:0!important;padding:0!important;background:#000!important}
  body.mobile-landscape-player video{display:block!important;width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;object-fit:contain!important;background:#000!important}
 }
+
+
+/* MEDIA SOLUTION clean corporate theme — visual-only overrides */
+:root{--gold:#d6ad55;--white:#f8fbff;--muted:#64748b}
+body{background:#edf3f9!important;color:#172b45!important;font-family:Arial,Helvetica,sans-serif}
+header{height:76px!important;padding:9px 22px!important;background:#fff!important;border-bottom:1px solid #d9e4f0!important;box-shadow:0 2px 12px #18365712!important}
+.brand-logo{background:transparent!important;border-radius:8px}
+.brand-copy h1{color:#123b70!important;letter-spacing:.5px!important}
+.brand-copy p{color:#53759b!important;letter-spacing:1.3px!important}
+.live-mark{color:#173c6b!important}
+.live-dot{box-shadow:none!important}
+.layout{gap:14px!important;padding:14px!important}
+.sidebar,.satellite-panel,.banner-panel{background:#fff!important;border:1px solid #d9e4f0!important;border-radius:14px!important;box-shadow:0 3px 14px #173c6b0c!important}
+.sidebar{scrollbar-color:#9bb7d6 #edf3f9!important}
+.sidebar h2,.banner-heading strong{color:#244f80!important}
+.channel{background:#f5f8fc!important;border:1px solid #dce6f1!important;border-radius:10px!important;color:#183452!important;box-shadow:none!important;transition:background .18s,border-color .18s!important}
+.channel:hover{background:#eaf2fb!important;border-color:#8eb2dc!important;transform:none!important}
+.channel.active{background:#e7f0fb!important;border:1px solid #4b83bd!important;box-shadow:inset 3px 0 #2d6eae!important;color:#123b70!important}
+.channel .name{color:#183452!important}
+.channel .sub{color:#6d8299!important}
+.channel-category-head .category-tab,.sidebar .channel-category-head .category-tab,.sidebar .channel-category-head .category-tab.category-active,.satellite-panel .satellite-panel-heading,.satellite-panel-heading{background:#eaf2fb!important;color:#174779!important;border:1px solid #cbdced!important;border-radius:9px!important;box-shadow:none!important;text-shadow:none!important;font-size:13px!important;font-weight:800!important;letter-spacing:.5px!important;min-height:42px!important;padding:10px!important;margin:0 0 10px!important}
+.sidebar .channel-category-head .category-tab.category-active{background:#174779!important;color:#fff!important;border-color:#174779!important}
+.satellite-panel .satellite-panel-heading{background:#174779!important;color:#fff!important;border-color:#174779!important}
+.player-panel{background:#fff!important;border:1px solid #d7e2ee!important;border-radius:14px!important;box-shadow:0 4px 18px #173c6b12!important}
+.panel-top{background:#f2f6fb!important;border-bottom:1px solid #dce6f1!important;color:#23476d!important}
+.panel-top strong,#channelTitle{color:#23476d!important}
+.video-wrap{background:#07182b!important}
+.player-status{background:#f2f6fb!important;color:#58718c!important}
+.satellite-empty{color:#647b94!important;background:#f6f9fc!important;border-color:#d6e2ef!important}
+.banner-heading span{color:#71859b!important}
+.banner-panel{gap:7px!important}
+.slides{border:1px solid #e0e8f1!important;border-radius:9px!important;background:#f7f9fc!important}
+.ad-remote button{background:#eaf2fb!important;color:#174779!important;border:1px solid #cbdced!important}
+#channelList .channel::before,#satelliteChannelList .channel::before{background:#e4edf7!important;color:#244f80!important;border:1px solid #c9d9ea!important;box-shadow:none!important}
+@media(min-width:1101px){
+ .layout{grid-template-columns:250px minmax(0,1fr) 270px!important}
+ .sidebar,.satellite-panel{border-radius:14px!important}
+}
+@media(min-width:761px) and (max-width:1100px){
+ .layout{grid-template-columns:220px minmax(0,1fr)!important}
+ .sidebar{grid-row:1/span 2!important}
+ .satellite-panel{grid-column:2!important;grid-row:3!important;max-height:none!important}
+ .content{grid-column:2!important;grid-row:1/span 2!important}
+}
+@media(max-width:760px){
+ body{background:#edf3f9!important}
+ header{height:auto!important;min-height:66px!important;padding:8px 12px!important;gap:10px!important}
+ .brand-logo{width:58px!important;height:48px!important}
+ .brand-copy h1{font-size:17px!important;letter-spacing:.2px!important}
+ .brand-copy p{font-size:9px!important;letter-spacing:.8px!important}
+ .live-mark{font-size:10px!important}
+ .layout{padding:9px!important;gap:10px!important}
+ .player-panel,.sidebar,.satellite-panel,.banner-panel{border-radius:12px!important}
+ .channel-list#channelList,.satellite-channel-list{gap:8px!important;padding:3px 2px 9px!important}
+ .channel-list#channelList .channel,.satellite-channel-list .channel{flex-basis:124px!important;width:124px!important;min-width:124px!important;min-height:82px!important;background:#f5f8fc!important}
+ .channel img{width:64px!important;height:48px!important}
+ .slides{border-radius:8px!important}
+ .banner-panel{margin:0!important}
+}
+@media(prefers-reduced-motion:reduce){.channel{transition:none!important}}
+
 </style>
 </head>
 <body>
