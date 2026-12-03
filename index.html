@@ -765,7 +765,35 @@ header{background:#172438!important;border-bottom:1px solid #2a3c52!important;bo
 </main>
 <footer>© MEDIA SOLUTION LOCAL BTT • BROADCAST TECHNOLOGY TELECAST</footer>
 
-<script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
+<script src="https://cdn.jsdelivr.net/npm/hls.js@latest">
+
+/* TV remote navigation for Local TV: UP/DOWN moves focus; OK/ENTER selects */
+(function enableLocalTvRemoteNavigation(){
+  const list=document.getElementById('channelList');
+  if(!list) return;
+  const getChannels=()=>Array.from(list.querySelectorAll('.channel:not([disabled])'));
+  document.addEventListener('keydown',event=>{
+    if(event.key!=='ArrowUp' && event.key!=='ArrowDown') return;
+    const target=event.target;
+    if(target && /INPUT|TEXTAREA|SELECT/.test(target.tagName)) return;
+    const channels=getChannels();
+    if(!channels.length) return;
+    const active=document.activeElement;
+    const activeInside=list.contains(active);
+    const selectedLocal=document.querySelector('#channelList .channel.active');
+    if(!activeInside && !selectedLocal) return;
+    let index=channels.indexOf(activeInside ? active : selectedLocal);
+    if(index<0) index=0;
+    event.preventDefault();
+    const nextIndex=event.key==='ArrowDown'
+      ? Math.min(index+1,channels.length-1)
+      : Math.max(index-1,0);
+    channels[nextIndex].focus({preventScroll:true});
+    channels[nextIndex].scrollIntoView({block:'nearest',inline:'nearest'});
+  });
+})();
+
+</script>
 <script src="https://cdn.jsdelivr.net/npm/dashjs@latest/dist/dash.all.min.js"></script>
 <script>
 const video=document.getElementById('video');
