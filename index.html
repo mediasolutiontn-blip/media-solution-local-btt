@@ -1062,3 +1062,35 @@ if(slideTrack){
 </script>
 </body>
 </html>
+<style>
+
+/* Channel cards: show each channel name on one line above its logo */
+.channel{
+  flex-direction:column!important;
+  align-items:center!important;
+  justify-content:flex-start!important;
+  text-align:center!important;
+  gap:6px!important;
+}
+.channel>span{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:center!important;
+  width:100%!important;
+  min-width:0!important;
+  order:0!important;
+}
+.channel .name{
+  display:block!important;
+  order:-1!important;
+  width:100%!important;
+  white-space:nowrap!important;
+  overflow:hidden!important;
+  text-overflow:ellipsis!important;
+  overflow-wrap:normal!important;
+  text-align:center!important;
+  line-height:1.2!important;
+}
+.channel img,.channel-logo{order:1!important}
+
+</style>
