@@ -770,7 +770,7 @@ function startChannelPlayback(button,isReconnect){
     video.play().then(()=>{if(generation===playbackGeneration) statusText.textContent='Playing '+button.dataset.name;})
       .catch(()=>{if(generation===playbackGeneration) scheduleReconnect('Stream did not start');});
   }else if(window.Hls && Hls.isSupported()){
-    hls=new Hls({enableWorker:true,lowLatencyMode:false,maxBufferLength:30,maxMaxBufferLength:60,maxBufferSize:50*1000*1000,backBufferLength:15,maxBufferHole:0.5,startFragPrefetch:true});
+    hls=new Hls({enableWorker:true,lowLatencyMode:false});
     const activeHls=hls;
     activeHls.loadSource(url);
     activeHls.attachMedia(video);
