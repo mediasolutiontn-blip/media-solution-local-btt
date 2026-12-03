@@ -382,6 +382,21 @@ body.mobile-landscape-player{overflow:hidden!important}
 @keyframes msSweep{from{background-position:100% 0}to{background-position:-100% 0}}
 @keyframes msOrbit{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
 
+/* Reliable phone landscape player sizing across Android browser UI changes */
+html.mobile-landscape-player,html.mobile-landscape-player body,
+body.mobile-landscape-player{width:100%!important;height:100%!important;min-height:100%!important;max-height:100%!important;overflow:hidden!important}
+body.mobile-landscape-player .layout{height:100vh!important;min-height:100vh!important}
+body.mobile-landscape-player .player-panel{height:100vh!important;min-height:100vh!important}
+body.mobile-landscape-player .video-wrap{height:100vh!important;max-height:100vh!important}
+body.mobile-landscape-player video{height:100vh!important;max-height:100vh!important}
+@supports(height:100dvh){
+ body.mobile-landscape-player .layout,
+ body.mobile-landscape-player .player-panel,
+ body.mobile-landscape-player .video-wrap,
+ body.mobile-landscape-player video{height:100dvh!important;min-height:100dvh!important;max-height:100dvh!important}
+}
+body.mobile-landscape-player .ms-coming-soon{position:absolute!important;inset:0!important;width:100%!important;height:100%!important}
+
 </style>
 </head>
 <body>
@@ -642,14 +657,25 @@ let reconnectTimer=null;
 let reconnectAttempts=0;
 let playbackGeneration=0;
 function isMobileLandscape(){
-  return window.innerWidth>window.innerHeight && window.innerWidth<=1024;
+  const landscapeByScreen=!!(window.screen && window.screen.orientation && /landscape/.test(window.screen.orientation.type));
+  const landscapeByMedia=!!(window.matchMedia && window.matchMedia("(orientation: landscape)").matches);
+  const landscapeBySize=window.innerWidth>window.innerHeight;
+  return (landscapeByScreen || landscapeByMedia || landscapeBySize) && window.innerWidth<=1100;
 }
 function updateMobileLandscapePlayer(){
-  document.body.classList.toggle("mobile-landscape-player",hasSelectedChannel && isMobileLandscape());
+  const enable=hasSelectedChannel && isMobileLandscape();
+  document.body.classList.toggle("mobile-landscape-player",enable);
+  document.documentElement.classList.toggle("mobile-landscape-player",enable);
 }
-window.addEventListener("orientationchange",()=>requestAnimationFrame(updateMobileLandscapePlayer));
-window.addEventListener("resize",updateMobileLandscapePlayer);
-window.visualViewport?.addEventListener("resize",updateMobileLandscapePlayer);
+function refreshMobileLandscapePlayer(){
+  requestAnimationFrame(()=>requestAnimationFrame(updateMobileLandscapePlayer));
+}
+window.addEventListener("orientationchange",refreshMobileLandscapePlayer);
+window.addEventListener("resize",refreshMobileLandscapePlayer);
+window.screen?.orientation?.addEventListener?.("change",refreshMobileLandscapePlayer);
+window.visualViewport?.addEventListener("resize",refreshMobileLandscapePlayer);
+document.addEventListener("fullscreenchange",refreshMobileLandscapePlayer);
+
 
 function clearReconnectTimer(){
   if(reconnectTimer){clearTimeout(reconnectTimer);reconnectTimer=null;}
