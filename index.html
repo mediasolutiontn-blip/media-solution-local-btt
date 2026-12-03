@@ -365,6 +365,23 @@ body.mobile-landscape-player{overflow:hidden!important}
  }
 }
 
+
+/* MS TV coming-soon loop screen */
+.ms-coming-soon{position:absolute;inset:0;z-index:4;display:none;flex-direction:column;align-items:center;justify-content:center;gap:clamp(7px,1.6vw,16px);overflow:hidden;text-align:center;padding:14px;background:radial-gradient(ellipse at 50% 42%,#173c60 0%,#0a1d32 48%,#020811 100%);color:#fff}
+.ms-coming-soon::before,.ms-coming-soon::after{content:"";position:absolute;width:72%;height:150%;border:1px solid #42b9ff45;border-radius:50%;animation:msOrbit 12s linear infinite}
+.ms-coming-soon::after{width:52%;height:125%;border-color:#e9bd5840;animation-direction:reverse;animation-duration:16s}
+.ms-soon-orbit{width:clamp(54px,10vw,100px);height:clamp(54px,10vw,100px);display:grid;place-items:center;border-radius:50%;border:2px solid #eac46b;background:linear-gradient(145deg,#254e70,#071421);box-shadow:0 0 20px #37baff80,inset 0 0 18px #eac46b40;animation:msPulse 2.2s ease-in-out infinite;z-index:1}
+.ms-soon-orbit span{font-size:clamp(24px,5vw,48px);font-weight:1000;color:#f5d78d;text-shadow:0 2px 12px #e4a832}
+.ms-soon-title{z-index:1;font-size:clamp(22px,5.2vw,52px);font-weight:1000;letter-spacing:clamp(1px,.6vw,6px);color:#fff;text-shadow:0 0 10px #39baff,0 3px 0 #153b60;animation:msGlow 2s ease-in-out infinite alternate}
+.ms-soon-line{z-index:1;width:min(65%,420px);height:3px;border-radius:5px;background:linear-gradient(90deg,transparent,#eac46b,#fff,#eac46b,transparent);background-size:200% 100%;animation:msSweep 2.5s linear infinite}
+.ms-soon-contact{z-index:1;font-size:clamp(13px,2.6vw,24px);font-weight:800;letter-spacing:1px;color:#e9eff7}
+.ms-soon-contact strong{color:#ffd477;font-weight:1000}
+.ms-soon-caption{z-index:1;font-size:clamp(9px,1.5vw,13px);letter-spacing:clamp(2px,.5vw,5px);color:#9db9d2;font-weight:800}
+@keyframes msPulse{0%,100%{transform:scale(.96);box-shadow:0 0 12px #37baff60,inset 0 0 12px #eac46b30}50%{transform:scale(1.06);box-shadow:0 0 30px #37baffb0,inset 0 0 22px #eac46b70}}
+@keyframes msGlow{from{filter:brightness(.9);text-shadow:0 0 7px #39baff,0 3px 0 #153b60}to{filter:brightness(1.25);text-shadow:0 0 22px #39baff,0 0 34px #eac46b,0 3px 0 #153b60}}
+@keyframes msSweep{from{background-position:100% 0}to{background-position:-100% 0}}
+@keyframes msOrbit{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+
 </style>
 </head>
 <body>
@@ -434,8 +451,15 @@ body.mobile-landscape-player{overflow:hidden!important}
   <section class="content">
     <section class="player-panel">
       <div class="panel-top"><strong>LIVE PREVIEW</strong><span id="channelTitle">MS TV</span></div>
-      <div class="video-wrap">
+      <div class="video-wrap" id="videoWrap">
         <video id="video" controls autoplay playsinline></video>
+        <div class="ms-coming-soon" id="msComingSoon" aria-live="polite">
+          <div class="ms-soon-orbit"><span>MS</span></div>
+          <div class="ms-soon-title">STREAMING SOON</div>
+          <div class="ms-soon-line"></div>
+          <div class="ms-soon-contact">CONTACT: <strong>739 7039 447</strong></div>
+          <div class="ms-soon-caption">MEDIA SOLUTION • MS TV</div>
+        </div>
         <div class="video-watermark" aria-hidden="true"><img src="assets/watermark-logo.webp" alt=""></div>
         <div class="standby" id="standby">
           <img src="assets/media-solution-logo.webp" alt="Media Solution">
@@ -651,6 +675,19 @@ function playChannel(button){
   updateMobileLandscapePlayer();
   document.querySelectorAll('.channel').forEach(b=>b.classList.toggle('active',b===button));
   title.textContent=button.dataset.name;
+  const comingSoon=document.getElementById('msComingSoon');
+  const videoWrap=document.getElementById('videoWrap');
+  if(comingSoon) comingSoon.style.display=button.dataset.name==='MS TV'?'flex':'none';
+  if(button.dataset.name==='MS TV'){
+    if(hls){hls.destroy();hls=null;}
+    if(dashPlayer){dashPlayer.reset();dashPlayer=null;}
+    video.pause(); video.removeAttribute('src'); video.load();
+    video.style.display='none';
+    statusText.textContent='MS TV — STREAMING SOON | CONTACT: 739 7039 447';
+    standby.style.display='none';
+    return;
+  }
+  video.style.display='';
   if(button.dataset.type==='youtube'){
     currentChannelButton=null;
     statusText.textContent='Opening '+button.dataset.name+' YouTube Live in a new tab. Direct live video URL can be added later for in-player playback.';
