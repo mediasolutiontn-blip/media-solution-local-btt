@@ -318,6 +318,53 @@ body.mobile-landscape-player{overflow:hidden!important}
 }
 #channelList .channel::before{content:counter(local-tv-order)}
 #satelliteChannelList .channel::before{content:counter(satellite-tv-order)}
+
+/* Premium metallic steel 3D category buttons */
+.sidebar .channel-category-head .category-tab,
+.sidebar .channel-category-head .category-tab.category-active,
+.satellite-panel .satellite-panel-heading{
+  appearance:none!important;
+  -webkit-appearance:none!important;
+  display:block!important;
+  width:100%!important;
+  min-height:46px!important;
+  margin:0 0 12px!important;
+  padding:11px 9px!important;
+  border:1px solid #697783!important;
+  border-top-color:#f4f7fa!important;
+  border-left-color:#d9e0e5!important;
+  border-radius:9px!important;
+  background:linear-gradient(180deg,#f5f7f8 0%,#cbd2d8 17%,#929da7 48%,#dce1e5 74%,#87929c 100%)!important;
+  color:#080b0e!important;
+  font-family:Arial,Helvetica,sans-serif!important;
+  font-size:13px!important;
+  font-weight:900!important;
+  letter-spacing:1.2px!important;
+  line-height:1.2!important;
+  text-align:center!important;
+  text-shadow:0 1px 0 #ffffffa8!important;
+  box-shadow:inset 0 2px 2px #ffffffd9,inset 0 -3px 4px #46515c8c,0 4px 0 #414b54,0 6px 10px #0008!important;
+  cursor:pointer!important;
+}
+.sidebar .channel-category-head .category-tab:active,
+.satellite-panel .satellite-panel-heading:active{
+  transform:translateY(2px)!important;
+  box-shadow:inset 0 2px 5px #26313b80,0 2px 0 #414b54,0 3px 6px #0008!important;
+}
+.sidebar .channel-category-head .category-tab:focus-visible,
+.satellite-panel .satellite-panel-heading:focus-visible{
+  outline:2px solid #ffffff!important;
+  outline-offset:3px!important;
+}
+.satellite-panel .satellite-panel-heading{margin-bottom:12px!important}
+@media(max-width:760px){
+ .sidebar .channel-category-head .category-tab,
+ .sidebar .channel-category-head .category-tab.category-active,
+ .satellite-panel .satellite-panel-heading{
+   min-height:42px!important;font-size:12px!important;margin-bottom:7px!important;
+ }
+}
+
 </style>
 </head>
 <body>
@@ -411,7 +458,7 @@ body.mobile-landscape-player{overflow:hidden!important}
     </section>
   </section>
   <aside class="satellite-panel" id="satellitePanel">
-    <div class="satellite-panel-heading">SATELLITE TV</div>
+    <button type="button" class="satellite-panel-heading" id="satelliteTvTab" aria-pressed="true">SATELLITE TV</button>
       <div class="channel-list satellite-channel-list" id="satelliteChannelList">
 <button class="channel" data-name="MALAI MURASU TV" data-url="https://mumt04.tangotv.in/m18aqlK4MALAIMURASUSEITHIGAL/index.m3u8">
         <img src="data:image/webp;base64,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" alt="MALAI MURASU TV logo">
