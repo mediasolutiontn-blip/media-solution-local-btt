@@ -780,14 +780,11 @@ let reconnectTimer=null;
 let reconnectAttempts=0;
 let playbackGeneration=0;
 function isMobileLandscape(){
-  const vv=window.visualViewport;
-  const w=Math.max(window.innerWidth||0,vv?.width||0);
-  const h=Math.max(window.innerHeight||0,vv?.height||0);
-  const landscapeByScreen=!!(window.screen && window.screen.orientation && /landscape/.test(window.screen.orientation.type));
   const landscapeByMedia=!!(window.matchMedia && window.matchMedia("(orientation: landscape)").matches);
-  const landscapeBySize=w>h;
-  const touchDevice=!!(window.matchMedia && window.matchMedia("(pointer: coarse)").matches);
-  return touchDevice && (landscapeByScreen || landscapeByMedia || landscapeBySize);
+  const landscapeBySize=(window.innerWidth||0)>(window.innerHeight||0);
+  const coarsePointer=!!(window.matchMedia && window.matchMedia("(pointer: coarse)").matches);
+  const touchDevice=coarsePointer || (navigator.maxTouchPoints||0)>0;
+  return touchDevice && (landscapeByMedia || landscapeBySize);
 }
 function updateMobileLandscapePlayer(){
   const enable=hasSelectedChannel && isMobileLandscape();
@@ -798,6 +795,7 @@ function refreshMobileLandscapePlayer(){
   requestAnimationFrame(()=>requestAnimationFrame(updateMobileLandscapePlayer));
 }
 window.addEventListener("orientationchange",refreshMobileLandscapePlayer);
+window.addEventListener("pageshow",refreshMobileLandscapePlayer);
 window.addEventListener("resize",refreshMobileLandscapePlayer);
 window.screen?.orientation?.addEventListener?.("change",refreshMobileLandscapePlayer);
 window.visualViewport?.addEventListener("resize",refreshMobileLandscapePlayer);
