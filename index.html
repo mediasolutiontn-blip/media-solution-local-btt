@@ -318,7 +318,7 @@ body.mobile-landscape-player{overflow:hidden!important}
 }
 #channelList .channel::before{content:counter(local-tv-order)}
 #satelliteChannelList .channel::before{content:counter(satellite-tv-order)}
-</style>
+\n/* FREE OTT category: same sidebar and same live player */\n#freeOttChannelList[hidden],#channelList[hidden]{display:none!important}\n.free-ott-empty{width:100%;padding:22px 12px;text-align:center;border:1px dashed #536a82;border-radius:10px;background:#0a192b;color:var(--gold);font-size:12px;font-weight:800;line-height:1.8;letter-spacing:.5px}\n.free-ott-empty span{color:#aebdd0;font-size:11px;font-weight:500}\n</style>
 </head>
 <body>
 <header>
@@ -334,6 +334,7 @@ body.mobile-landscape-player{overflow:hidden!important}
   <aside class="sidebar">
     <div class="channel-category-head">
       <button type="button" class="category-tab category-active" id="localTvTab" aria-pressed="true">LOCAL TV</button>
+      <button type="button" class="category-tab" id="freeOttTab" aria-pressed="false">FREE OTT</button>
       
     </div>
     <div class="channel-list" id="channelList">
@@ -381,6 +382,9 @@ body.mobile-landscape-player{overflow:hidden!important}
         <img src="data:image/webp;base64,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" alt="SNR TV logo">
         <span><span class="name">SNR TV</span><div class="sub">LIVE CHANNEL</div></span>
       </button>
+    </div>
+    <div class="channel-list free-ott-list" id="freeOttChannelList" hidden>
+      <div class="free-ott-empty">FREE OTT CHANNELS<br><span>சேனல் M3U8 லிங்குகளைச் சேர்த்ததும் இங்கே பட்டியலாகக் காண்பிக்கப்படும்</span></div>
     </div>
   </aside>
 
@@ -676,6 +680,20 @@ document.querySelectorAll('.channel').forEach(button=>button.addEventListener('c
 // Local TV and Satellite TV lists are shown in their separate panels.
 const localChannelList=document.getElementById('channelList');
 const satellitePanel=document.getElementById('satellitePanel');
+const freeOttChannelList=document.getElementById('freeOttChannelList');
+const localTvTab=document.getElementById('localTvTab');
+const freeOttTab=document.getElementById('freeOttTab');
+function switchChannelCategory(category){
+  const isFreeOtt=category==='free-ott';
+  localChannelList.hidden=isFreeOtt;
+  freeOttChannelList.hidden=!isFreeOtt;
+  localTvTab.classList.toggle('category-active',!isFreeOtt);
+  freeOttTab.classList.toggle('category-active',isFreeOtt);
+  localTvTab.setAttribute('aria-pressed',String(!isFreeOtt));
+  freeOttTab.setAttribute('aria-pressed',String(isFreeOtt));
+}
+localTvTab.addEventListener('click',()=>switchChannelCategory('local'));
+freeOttTab.addEventListener('click',()=>switchChannelCategory('free-ott'));
 
 video.addEventListener('playing',()=>{standby.style.display='none';reconnectAttempts=0;statusText.textContent='Playing '+title.textContent;});
 video.addEventListener('error',()=>{
