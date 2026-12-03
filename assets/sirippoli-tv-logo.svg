@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1100">
+<defs>
+ <linearGradient id="red" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8d0000"/><stop offset=".55" stop-color="#d10b08"/><stop offset="1" stop-color="#790000"/></linearGradient>
+ <linearGradient id="yellow" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff34a"/><stop offset="1" stop-color="#f2b900"/></linearGradient>
+</defs>
+<rect width="900" height="1100" fill="#fff"/>
+<path d="M130 610 L130 260 L250 390 L260 80 L370 390 L620 0 L520 430 L760 310 L650 520 L880 420 L680 650 L820 700 L130 700Z" fill="url(#red)" stroke="#650000" stroke-width="12"/>
+<path d="M155 430 Q245 330 350 410 Q430 470 430 690 L155 690Z" fill="url(#yellow)" stroke="#a00000" stroke-width="7"/>
+<ellipse cx="285" cy="520" rx="22" ry="31" fill="#17100a" transform="rotate(18 285 520)"/>
+<ellipse cx="365" cy="555" rx="22" ry="31" fill="#17100a" transform="rotate(18 365 555)"/>
+<ellipse cx="293" cy="512" rx="7" ry="10" fill="#fff"/>
+<ellipse cx="373" cy="547" rx="7" ry="10" fill="#fff"/>
+<path d="M220 585 Q300 700 415 640" fill="none" stroke="#160900" stroke-width="17" stroke-linecap="round"/>
+<path d="M130 700 H870 V1010 H130Z" fill="url(#red)" stroke="#650000" stroke-width="12"/>
+<text x="500" y="910" text-anchor="middle" font-family="Noto Sans Tamil,Latha,sans-serif" font-size="145" font-weight="bold" fill="#fff" stroke="#f3d5d5" stroke-width="2">சிரிப்பொலி</text>
+</svg>
