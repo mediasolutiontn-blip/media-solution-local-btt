@@ -397,6 +397,18 @@ body.mobile-landscape-player video{height:100vh!important;max-height:100vh!impor
 }
 body.mobile-landscape-player .ms-coming-soon{position:absolute!important;inset:0!important;width:100%!important;height:100%!important}
 
+
+/* Final Android mobile landscape override: use the live viewport and keep only the video visible */
+@media (orientation:landscape) and (pointer:coarse){
+ html.mobile-landscape-player,html.mobile-landscape-player body,body.mobile-landscape-player{position:fixed!important;inset:0!important;width:100%!important;height:100%!important;min-height:100%!important;max-height:100%!important;margin:0!important;padding:0!important;overflow:hidden!important}
+ html.mobile-landscape-player body.mobile-landscape-player header,body.mobile-landscape-player header,body.mobile-landscape-player .sidebar,body.mobile-landscape-player .satellite-panel,body.mobile-landscape-player .banner-panel{display:none!important}
+ body.mobile-landscape-player .layout{position:fixed!important;inset:0!important;display:block!important;width:100vw!important;height:100%!important;min-height:100%!important;margin:0!important;padding:0!important;overflow:hidden!important}
+ body.mobile-landscape-player .content{display:block!important;width:100%!important;height:100%!important;min-height:0!important}
+ body.mobile-landscape-player .player-panel{position:fixed!important;inset:0!important;width:100vw!important;height:100%!important;min-height:0!important;margin:0!important;border:0!important;border-radius:0!important;overflow:hidden!important;background:#000!important}
+ body.mobile-landscape-player .panel-top,body.mobile-landscape-player .player-status{display:none!important}
+ body.mobile-landscape-player .video-wrap{position:absolute!important;inset:0!important;width:100vw!important;height:100%!important;min-height:0!important;max-height:none!important;aspect-ratio:auto!important;margin:0!important;padding:0!important;background:#000!important}
+ body.mobile-landscape-player video{display:block!important;width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;object-fit:contain!important;background:#000!important}
+}
 </style>
 </head>
 <body>
@@ -657,10 +669,14 @@ let reconnectTimer=null;
 let reconnectAttempts=0;
 let playbackGeneration=0;
 function isMobileLandscape(){
+  const vv=window.visualViewport;
+  const w=Math.max(window.innerWidth||0,vv?.width||0);
+  const h=Math.max(window.innerHeight||0,vv?.height||0);
   const landscapeByScreen=!!(window.screen && window.screen.orientation && /landscape/.test(window.screen.orientation.type));
   const landscapeByMedia=!!(window.matchMedia && window.matchMedia("(orientation: landscape)").matches);
-  const landscapeBySize=window.innerWidth>window.innerHeight;
-  return (landscapeByScreen || landscapeByMedia || landscapeBySize) && window.innerWidth<=1100;
+  const landscapeBySize=w>h;
+  const touchDevice=!!(window.matchMedia && window.matchMedia("(pointer: coarse)").matches);
+  return touchDevice && (landscapeByScreen || landscapeByMedia || landscapeBySize);
 }
 function updateMobileLandscapePlayer(){
   const enable=hasSelectedChannel && isMobileLandscape();
