@@ -509,6 +509,12 @@ header{background:#172438!important;border-bottom:1px solid #2a3c52!important;bo
  .content>.player-panel{width:90%!important;justify-self:center!important;min-width:0!important}
 }
 
+
+
+/* Desktop and TV: stretch ad artwork to fill the complete ad frame; mobile remains unchanged */
+@media (min-width:761px){
+  .banner-panel .slide img{width:100%;height:100%;object-fit:fill!important}
+}
 </style>
 </head>
 <body>
