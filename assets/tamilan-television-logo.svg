@@ -1,9 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420">
-<rect width="1200" height="420" fill="#fff"/>
-<defs><linearGradient id="green" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#006b2b"/><stop offset="1" stop-color="#004d20"/></linearGradient><linearGradient id="red" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ff5555"/><stop offset="1" stop-color="#b90000"/></linearGradient></defs>
-<rect x="54" y="56" width="1092" height="308" rx="154" fill="url(#green)" stroke="url(#red)" stroke-width="17"/>
-<circle cx="250" cy="210" r="112" fill="#f5fff0" stroke="#a8d77a" stroke-width="8"/>
-<path d="M168 123 Q205 92 249 100 Q290 112 321 151 Q298 164 289 192 Q263 214 245 254 Q220 286 181 275 Q141 224 168 123Z" fill="#8bdc32"/>
-<path d="M155 211 L222 274 L366 126" fill="none" stroke="#ed1c24" stroke-width="42" stroke-linecap="square" stroke-linejoin="miter"/>
-<text x="405" y="280" font-family="Noto Sans Tamil, Latha, sans-serif" font-size="180" font-weight="bold" fill="#f6ed28">தமிழன்</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 420">
+<defs>
+ <linearGradient id="g" x2="0" y2="1"><stop stop-color="#005b2b"/><stop offset="1" stop-color="#003f1e"/></linearGradient>
+ <linearGradient id="r" x2="0" y2="1"><stop stop-color="#ff6258"/><stop offset=".5" stop-color="#ed1515"/><stop offset="1" stop-color="#a80000"/></linearGradient>
+ <radialGradient id="earth" cx=".3" cy=".25"><stop stop-color="#f7ffd2"/><stop offset=".45" stop-color="#a8ef5c"/><stop offset="1" stop-color="#4aa52c"/></radialGradient>
+</defs>
+<rect width="900" height="420" fill="none"/>
+<rect x="78" y="42" width="744" height="240" rx="120" fill="url(#r)" stroke="#9b1610" stroke-width="7"/>
+<rect x="92" y="56" width="716" height="212" rx="106" fill="url(#g)" stroke="#e3c7a0" stroke-width="3"/>
+<circle cx="235" cy="162" r="86" fill="#f5f2d0" stroke="#d7d3a4" stroke-width="4"/>
+<circle cx="235" cy="162" r="73" fill="url(#earth)"/>
+<path d="M175 114l24-19 25 13-8 22-24 5-14 21-17-11zM244 92l35 20 14 28-21 13-22-14-19 8-13-22zM253 174l32 7-4 31-26 14-18-22z" fill="#dff4b8"/>
+<path d="M157 165l60 57 119-121" fill="none" stroke="#ed101b" stroke-width="31" stroke-linecap="square" stroke-linejoin="miter"/>
+<text x="340" y="211" font-family="Noto Sans Tamil,Latha,sans-serif" font-size="128" font-weight="bold" fill="#f3e52b">தமிழன்</text>
+<text x="450" y="348" text-anchor="middle" font-family="Arial,sans-serif" font-size="65" font-weight="900" letter-spacing="9" fill="#f4ed27" stroke="#3b6415" stroke-width="2">TAMILAN TV</text>
 </svg>
