@@ -1266,3 +1266,39 @@ footer{color:#c9a9ce!important}
  body.mobile-landscape-player .video-wrap video{width:100%!important;height:100%!important;object-fit:contain!important}
 }
 </style>
+
+
+<style>
+/* Mobile: Satellite TV channel cards scroll in one horizontal swipe row */
+@media (max-width:760px){
+  .satellite-panel{
+    overflow:hidden!important;
+  }
+  .satellite-channel-list{
+    display:flex!important;
+    flex-direction:row!important;
+    flex-wrap:nowrap!important;
+    gap:9px!important;
+    width:100%!important;
+    min-width:0!important;
+    overflow-x:auto!important;
+    overflow-y:hidden!important;
+    padding:2px 2px 9px!important;
+    margin:0!important;
+    scroll-snap-type:x mandatory!important;
+    -webkit-overflow-scrolling:touch!important;
+    scrollbar-width:thin!important;
+    scrollbar-color:#c75b9b #321b49!important;
+  }
+  .satellite-channel-list::-webkit-scrollbar{height:5px}
+  .satellite-channel-list::-webkit-scrollbar-track{background:#321b49;border-radius:8px}
+  .satellite-channel-list::-webkit-scrollbar-thumb{background:#c75b9b;border-radius:8px}
+  .satellite-channel-list .channel{
+    flex:0 0 132px!important;
+    width:132px!important;
+    min-width:132px!important;
+    min-height:120px!important;
+    scroll-snap-align:start!important;
+  }
+}
+</style>
