@@ -534,7 +534,7 @@ header{background:#172438!important;border-bottom:1px solid #2a3c52!important;bo
       
     </div>
     <div class="channel-list" id="channelList">
-      <button class="channel active" data-name="MS TV" data-url="https://hit-yet-currently-neil.trycloudflare.com/mystream/index.m3u8">
+      <button class="channel active" data-name="MS TV" data-url="http://cloudstream4k.com:1935/channel15/mslive/index.m3u8">
         <img src="assets/media-solution-logo.webp" alt="MS TV logo">
         <span><span class="name">MS TV</span><div class="sub">MEDIA SOLUTION</div></span>
       </button>
@@ -959,16 +959,7 @@ function playChannel(button){
   title.textContent=button.dataset.name;
   const comingSoon=document.getElementById('msComingSoon');
   const videoWrap=document.getElementById('videoWrap');
-  if(comingSoon) comingSoon.style.display=button.dataset.name==='MS TV'?'flex':'none';
-  if(button.dataset.name==='MS TV'){
-    if(hls){hls.destroy();hls=null;}
-    if(dashPlayer){dashPlayer.reset();dashPlayer=null;}
-    video.pause(); video.removeAttribute('src'); video.load();
-    video.style.display='none';
-    statusText.textContent='MS TV — STREAMING SOON | CONTACT: 739 7039 447';
-    standby.style.display='none';
-    return;
-  }
+  if(comingSoon) comingSoon.style.display='none';
   video.style.display='';
   if(button.dataset.type==='youtube'){
     currentChannelButton=null;
