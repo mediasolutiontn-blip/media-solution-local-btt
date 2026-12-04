@@ -531,6 +531,7 @@ header{background:#172438!important;border-bottom:1px solid #2a3c52!important;bo
   <aside class="sidebar">
     <div class="channel-category-head">
       <button type="button" class="category-tab category-active" id="localTvTab" aria-pressed="true">LOCAL TV</button>
+      <button type="button" class="category-tab" id="satelliteTvTab" aria-pressed="false">SATELLITE TV</button>
       
     </div>
     <div class="channel-list" id="channelList">
@@ -1034,6 +1035,34 @@ document.querySelectorAll('.channel').forEach(button=>button.addEventListener('c
 const localChannelList=document.getElementById('channelList');
 const satellitePanel=document.getElementById('satellitePanel');
 
+const satelliteList=document.getElementById('satelliteChannelList');
+const localTvTab=document.getElementById('localTvTab');
+const satelliteTvTab=document.getElementById('satelliteTvTab');
+const channelSidebar=document.querySelector('.sidebar');
+let activeChannelCategory='local';
+if(satelliteList && channelSidebar){
+  channelSidebar.appendChild(satelliteList);
+  if(satellitePanel) satellitePanel.hidden=true;
+}
+function showChannelCategory(category){
+  activeChannelCategory=category==='satellite'?'satellite':'local';
+  const isLocal=activeChannelCategory==='local';
+  if(localChannelList) localChannelList.hidden=!isLocal;
+  if(satelliteList) satelliteList.hidden=isLocal;
+  if(localTvTab){
+    localTvTab.classList.toggle('category-active',isLocal);
+    localTvTab.setAttribute('aria-pressed',String(isLocal));
+  }
+  if(satelliteTvTab){
+    satelliteTvTab.classList.toggle('category-active',!isLocal);
+    satelliteTvTab.setAttribute('aria-pressed',String(!isLocal));
+  }
+}
+localTvTab?.addEventListener('click',()=>showChannelCategory('local'));
+satelliteTvTab?.addEventListener('click',()=>showChannelCategory('satellite'));
+showChannelCategory('local');
+
+
 video.addEventListener('playing',()=>{standby.style.display='none';reconnectAttempts=0;statusText.textContent='Playing '+title.textContent;});
 video.addEventListener('error',()=>{
   if(currentChannelButton) scheduleReconnect('Video stream interrupted');
@@ -1299,6 +1328,56 @@ footer{color:#c9a9ce!important}
     min-width:132px!important;
     min-height:120px!important;
     scroll-snap-align:start!important;
+  }
+}
+</style>
+
+
+<style>
+/* Single category switcher: Local / Satellite channels share one list area */
+@media (min-width:761px){
+  .layout{
+    grid-template-columns:minmax(210px,245px) minmax(0,1fr)!important;
+    grid-template-areas:"local main"!important;
+  }
+  .sidebar{grid-area:local!important;display:flex!important;flex-direction:column!important;min-height:0!important}
+  .sidebar #channelList,.sidebar #satelliteChannelList{
+    flex:1 1 auto!important;min-height:0!important;overflow-y:auto!important;
+    align-content:start!important
+  }
+  .sidebar #channelList[hidden],.sidebar #satelliteChannelList[hidden]{display:none!important}
+  .satellite-panel{display:none!important}
+}
+.channel-category-head{
+  display:grid!important;grid-template-columns:1fr 1fr!important;gap:8px!important;
+  flex:0 0 auto!important;margin:0 0 11px!important
+}
+.sidebar .channel-category-head .category-tab{
+  width:100%!important;min-height:43px!important;padding:10px 6px!important;
+  border:1px solid #ffffff30!important;border-radius:11px!important;
+  color:#f7e9f6!important;background:linear-gradient(145deg,#51265f,#321944)!important;
+  font-size:11px!important;font-weight:900!important;letter-spacing:.5px!important;
+  cursor:pointer!important
+}
+.sidebar .channel-category-head .category-tab.category-active{
+  color:#24122e!important;border-color:#f3c86c!important;
+  background:linear-gradient(135deg,#ffe39a,#dba94b)!important;
+  box-shadow:0 4px 14px #0004,0 0 0 2px #f3c86c33!important
+}
+@media (max-width:760px){
+  .layout{grid-template-areas:"main" "local"!important}
+  .sidebar{grid-area:local!important}
+  .satellite-panel{display:none!important}
+  .sidebar #channelList,.sidebar #satelliteChannelList{
+    display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;
+    gap:9px!important;overflow-x:auto!important;overflow-y:hidden!important;
+    width:100%!important;min-width:0!important;padding:2px 2px 9px!important;
+    scroll-snap-type:x mandatory!important;-webkit-overflow-scrolling:touch!important
+  }
+  .sidebar #channelList[hidden],.sidebar #satelliteChannelList[hidden]{display:none!important}
+  .sidebar #channelList .channel,.sidebar #satelliteChannelList .channel{
+    flex:0 0 132px!important;width:132px!important;min-width:132px!important;
+    scroll-snap-align:start!important
   }
 }
 </style>
