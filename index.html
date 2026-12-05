@@ -1241,7 +1241,10 @@ function isMobileLandscape(){
   const landscapeBySize=(window.innerWidth||0)>(window.innerHeight||0);
   const coarsePointer=!!(window.matchMedia && window.matchMedia("(pointer: coarse)").matches);
   const touchDevice=coarsePointer || (navigator.maxTouchPoints||0)>0;
-  return touchDevice && (landscapeByMedia || landscapeBySize);
+  /* A phone has a short screen edge; tablets must use the player's Full Screen control. */
+  const shortEdge=Math.min(window.screen?.width||window.innerWidth||0,window.screen?.height||window.innerHeight||0);
+  const phoneSized=shortEdge>0 && shortEdge<=600;
+  return touchDevice && phoneSized && (landscapeByMedia || landscapeBySize);
 }
 function updateMobileLandscapePlayer(){
   const enable=hasSelectedChannel && isMobileLandscape();
