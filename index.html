@@ -1357,7 +1357,6 @@ document.querySelectorAll('.channel').forEach(button=>button.addEventListener('c
 window.addEventListener('online',()=>{
   if(currentChannelButton && !reconnectTimer) scheduleReconnect('Internet connection restored');
 });
-document.querySelectorAll('.channel').forEach(button=>button.addEventListener('click',()=>playChannel(button)));
 
 // Local TV and Satellite TV lists are shown in their separate panels.
 const localChannelList=document.getElementById('channelList');
